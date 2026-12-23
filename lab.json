@@ -1,0 +1,17 @@
+{
+  "id": "biology-lab",
+  "repo": "biology-lab",
+  "name": "Biology",
+  "shortName": "Biology",
+  "title": "Biology: story lessons for ages 8 to 12 | Learn with Famza",
+  "description": "Biology told as a story for ages 8 to 12: what makes a thing alive, cells, and how plants feed and drink. A first look at ideas children meet later at IGCSE.",
+  "about": "Biology is a set of story lessons for children aged 8 to 12. At Dr Idris's Glasshouse in Chinar Hill Garden, children solve cases about living things, cells and how plants feed and drink. It is a first look that builds ideas children meet later at IGCSE and O Level.",
+  "icon": "🌱",
+  "themeColour": "#3f7d3a",
+  "offline": true,
+  "notes": [
+    "Home activities use plants, water, food and safe kitchen things, and are meant to be done with a grown-up.",
+    "Some numbers in the toys are pretend, and the screen says so.",
+    "Human reproduction and puberty are not in the app: they are left for families."
+  ]
+}
