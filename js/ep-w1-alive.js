@@ -46,14 +46,14 @@ NEXT.episode({
       {t:'Cotton shirt',bin:'once',hint:'Cotton grows on a plant.',m:'alive-woodnever'},
       {t:'Rock',bin:'never',hint:'A rock never grew or fed.'},
       {t:'Fire',bin:'never',hint:'It moves and grows, but does it do all seven?',m:'alive-fire'},
-      {t:'Toy car',bin:'never',hint:'It moves, but can it grow or have baby cars?',m:'alive-moves'}
+      {t:'Toy car',bin:'never',hint:'It moves, but can it grow, or sense the world?',m:'alive-moves'}
     ]},
   reveal:[
     {who:'nasreen',face:'happy',scene:'meadow',say:function(E){return E.pred==='yes'?'You said the seed is alive and resting. Right! A dry seed waits for water and warmth, then it wakes up and grows.':(E.pred==='no'?'You said the seed is dead. Fair guess: it looks like a pebble! But it is alive and resting, and water wakes it up.':'You said it is alive only if it moves. Careful: the seed sits still, yet it is alive and resting.');}},
     {who:'idris',face:'smug',say:'Four things are alive now, three were alive once, and three were never alive. Every {{living-thing}} shows seven signs. They are the {{life-processes}}. A resting seed shows them when it wakes.'},
     {who:'idris',face:'think',say:'The seven signs spell a funny name: MRS GREN. Movement, Respiration, Sensitivity, Growth, Reproduction, Excretion, Nutrition.'},
-    {who:'idris',face:'happy',say:'Respiration means getting energy out of food. Excretion means getting rid of waste. We meet these words properly later.'},
-    {who:'inaya',face:'smug',holds:{inaya:'sketchbook'},say:'Fire grows and uses wood, but it cannot sense the world around it. A car moves, but it cannot grow or have baby cars. Neither is alive.'},
+    {who:'idris',face:'happy',say:'Reproduction means making more of its kind, as a daisy makes seeds. Respiration means getting energy out of food. Excretion means getting rid of waste. We meet those last two properly later.'},
+    {who:'inaya',face:'smug',holds:{inaya:'sketchbook'},say:'Fire grows and uses wood, but it cannot sense the world around it. A car moves, but it cannot grow at all. Neither is alive.'},
     {who:'nasreen',face:'smug',say:'The spoon came from a tree and the shirt from cotton, a plant. They were alive once, so they went in the middle box.'},
     {who:'idris',face:'worry',say:'Now the jasmine. Checklist ready. Lens ready... where is my lens?'},
     {who:'nasreen',face:'happy',say:'Round your neck, Dr Idris.'},
@@ -77,7 +77,7 @@ NEXT.episode({
   ],
   more:[
     {c:'alive-signs',q:'A kite dips and swoops in the wind. A boy says it is alive. Is he right?',opts:['No, it cannot grow or feed itself',{t:'Yes, anything that moves is alive',m:'alive-moves'},{t:'Yes, one sign of life is enough',m:'alive-onesign'}],a:0,why:'The kite moves because the wind pushes it. It does not grow, feed or make more kites, so it is not alive.'},
-    {c:'alive-signs',type:'fill',q:'A puppy was tiny in spring and is much bigger by autumn. This sign of life is called ___.',bank:['growth','reproduction',{t:'breathing',m:'alive-breathing'}],a:'growth',why:'Getting bigger is growth, one of the seven signs. Reproduction means making more of its kind.'},
+    {c:'alive-signs',type:'fill',q:'A kitten was tiny in spring and is much bigger by autumn. This sign of life is called ___.',bank:['growth','movement',{t:'breathing',m:'alive-breathing'}],a:'growth',why:'Getting bigger is growth, one of the seven signs. Movement is a different sign, such as a kitten jumping.'},
     {c:'alive-sorting',q:'A paper bag is made from the wood of a tree. What can you say about the bag?',opts:[{t:'It was never alive, like glass',m:'alive-woodnever'},'It was alive once, as a tree','It is alive now, since it bends'],a:1,why:'The paper came from a tree, so it was alive once. The bag is not alive now.'},
     {c:'alive-sorting',q:'Three things lie in a drawer. Which one was never alive?',opts:[{t:'A wooden ruler',m:'alive-woodnever'},{t:'A dry pine cone',m:'alive-woodnever'},'A glass marble'],a:2,why:'Glass is made from melted sand, which never lived. The ruler and the pine cone both came from living trees.'}
   ],

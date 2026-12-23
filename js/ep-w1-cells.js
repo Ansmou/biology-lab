@@ -282,8 +282,8 @@ NEXT.episode({
 
   more:[
     {c:'cell-parts',q:'A slide shows cells with a stiff wall round each one. What could they have come from?',
-      opts:[{t:'A puppy, as animal cells have walls',m:'cell-animalwall'},'A cabbage, as plant cells have walls',{t:'A snail, as plants are not made of cells',m:'cell-plantsnone'}],a:1,
-      why:'Plant cells, such as cabbage cells, have a stiff wall. Animal cells, such as those of a puppy or a snail, have no wall.'},
+      opts:[{t:'A kitten, as animal cells have walls',m:'cell-animalwall'},'A cabbage, as plant cells have walls',{t:'A snail, as plants are not made of cells',m:'cell-plantsnone'}],a:1,
+      why:'Plant cells, such as cabbage cells, have a stiff wall. Animal cells, such as those of a kitten or a snail, have no wall.'},
     {type:'num',c:'cell-parts',q:'A school microscope has an eyepiece of x5 and an objective lens of x10. What is the total zoom?',a:50,unit:'times bigger',min:0,max:100,step:1,wrong:{'15':'cell-addzoom'},
       why:'Total zoom = eyepiece x objective = 5 x 10 = 50. The two zooms multiply.'},
     {c:'cell-levels',q:'Many skin cells of one kind join together to do one job. What do they make?',
