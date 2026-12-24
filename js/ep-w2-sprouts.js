@@ -5,7 +5,7 @@
 PL.word({id:'germination',w:'germination',say:'jur-mih-NAY-shun',room:'2.4',mean:'A seed waking up and starting to grow. It needs water, air and warmth.',ex:'After three warm, damp days, the germination of the beans had begun.',root:'From a Latin word, germen, which means a sprout or a bud.',formal:'Germination is the start of growth of a seed. It needs water, oxygen and a suitable temperature.'});
 PL.word({id:'cutting',w:'cutting',say:'KUT-ing',room:'2.4',mean:'A piece of a plant that can grow into a whole new plant. The new plant is a copy of the first one.',ex:'The mint cutting grew roots in a glass of water.',root:'From the word cut: a gardener cuts a piece off a plant.',formal:'A cutting is a piece of a plant that is used to grow a new plant with the same genes as the original.'});
 
-NEXT.concept({id:'sprout-needs',name:'What wakes a seed',world:'w2',room:'2.4',sum:'A seed needs water, air and warmth to sprout. Most seeds, like beans, need no light and no soil to start, as their first food is packed inside. A dry seed is alive and resting.',dinner:'Four jars of beans: dry, damp and warm, damp and cold, deep under water. Which one sprouts, and what is missing in each of the others?',home:'With a grown-up, put five dry beans on damp cotton wool in a warm place. Keep them damp and look every day. Do not eat them, and wash your hands after.'});
+NEXT.concept({id:'sprout-needs',name:'What wakes a seed',world:'w2',room:'2.4',sum:'A seed needs water, air and warmth to sprout. Most seeds, like beans, need no light and no soil to start, as their first food is packed inside. A dry seed is alive and resting.',dinner:'Four jars of beans. One is dry, one is damp and warm, one is damp and cold, and one is deep under water. Which one sprouts, and what is missing in each of the others?',home:'With a grown-up, put five dry beans on damp cotton wool in a warm place. Keep them damp and look every day. Do not eat them, and wash your hands after.'});
 NEXT.concept({id:'sprout-copy',name:'Copies from cuttings and grafts',world:'w2',room:'2.4',sum:'A cutting or a graft is a piece of one plant, so it grows into an exact copy of that plant. A plant grown from a seed can be a little different.',dinner:'If you grow a new mint plant from a piece of mint, what will it be like? Why?',home:'With a grown-up, stand a mint stem in a glass of water by a window. Change the water every few days and watch for roots.'});
 
 NEXT.misc({id:'sprout-light',c:'sprout-needs',kid:'Beans sprout in the dark too. Under the soil, a bean has no light at all.',parent:'Children often think every seed needs sunlight to start growing.',talk:'Ask: when you plant a bean in the soil, how much light reaches it? Does it still come up?'});
@@ -38,16 +38,20 @@ NEXT.episode({
   toyTip:'Press Wait 3 days and watch the four jars. Then try it with the lights off, flip a bean, and look at the mint.',
   toy:function(api){
     var S=api.state,INK='#17395c',GREY='#46647f',PI=Math.PI;
-    var JX=[68,196,324,452],NM=['A','B','C','D'],L1=['Dry','Damp','Damp','Under water'],L2=['warm','warm','cold (fridge)','no air'];
-    S.view='jars';S.day=0;S.run=false;S.dark=false;S.t=0;S.f=0;S.m=0;
-    api.button('Wait 3 days ▶',function(){S.view='jars';S.day=0;S.run=true;},'go big');
-    api.stepper('Day',0,3,0,function(v){S.view='jars';S.run=false;S.day=v;});
-    api.toggle('Lights off',function(on){S.dark=on;S.view='jars';S.run=false;S.day=0;api.say(on?'Lights off. Now wait 3 days again: what happens in Jar B?':'Lights on again.');});
-    api.button('Flip a bean',function(){S.view='flip';S.run=false;S.f=0;api.say('This bean was turned over when its root pointed down. Watch which way the root grows now.');});
-    api.button('Mint cutting',function(){S.view='mint';S.run=false;S.m=0;api.say('A piece of mint in water. In about 2 weeks it has roots of its own. (Pretend time, to keep it simple.)');});
+    var JX=[68,196,324,452],NM=['A','B','C','D'],L1=['Dry','Damp','Damp','Under water'],L2=['warm','warm','cold (fridge)','hardly any air'];
+    S.view='jars';S.day=0;S.run=false;S.dark=false;S.t=0;S.f=0;S.m=0;S.sv=0;S.sync=false;
+    api.button('Wait 3 days ▶',function(){S.view='jars';S.day=0;S.run=true;dots(0);},'go big');
+    var st=api.stepper('Day',0,3,0,function(v){S.sv=v;if(S.sync)return;S.view='jars';S.run=false;S.day=v;});
+    /* the Day dots follow the clock, so Less and More go on from the day on screen */
+    function dots(n){var b=st&&st.querySelectorAll?st.querySelectorAll('.step'):[],k=0;if(b.length<2||typeof b[0].onclick!=='function')return;S.sync=true;while(S.sv!==n&&k++<4)b[S.sv<n?1:0].onclick();S.sync=false;}
+    /* how far Jar B has grown, 0 to 1: nothing to see on days 0 and 1, small sprouts on day 2, tall ones on day 3 (the counter uses it too) */
+    function grown(){return S.day<2?0:clamp(.35+(S.day-2)*.65,0,1);}
+    api.toggle('Lights off',function(on){S.dark=on;S.view='jars';S.run=false;S.day=0;dots(0);api.say(on?'Lights off. Now wait 3 days again: what happens in Jar B?':'Lights on again.');});
+    api.button('Flip a bean',function(){S.view='flip';S.run=false;S.day=0;dots(0);S.f=0;api.say('This bean was turned over when its root pointed down. Watch which way the root grows now.');});
+    api.button('Mint cutting',function(){S.view='mint';S.run=false;S.day=0;dots(0);S.m=0;api.say('A piece of mint in water. In about 2 weeks it has roots of its own. (Pretend time, to keep it simple.)');});
     api.onTick(function(dt){
       dt=clamp(dt,.001,.1);S.t+=dt;
-      if(S.run){S.day+=dt*.62;if(S.day>=3){S.day=3;S.run=false;api.ran({sprouted:5,total:20,dark:S.dark});
+      if(S.run){S.day+=dt*.62;if(S.day<3)dots(Math.floor(S.day));else{dots(3);S.day=3;S.run=false;api.ran({sprouted:5,total:20,dark:S.dark});
         api.say('Day 3. Jar B: 5 sprouts'+(S.dark?', even in the dark':'')+'. Jars A, C and D: none. That makes 5 out of 20.');}}
       if(S.view==='flip')S.f=Math.min(1,S.f+dt/4);
       if(S.view==='mint')S.m=Math.min(1,S.m+dt/5);
@@ -55,7 +59,7 @@ NEXT.episode({
     function ease(u){return u*u*(3-2*u);}
     function bean(x,y,s,a){ctx.save();ctx.translate(x,y);ctx.rotate(a||0);ctx.beginPath();ctx.ellipse(0,0,8*s,5.6*s,0,0,PI*2);ctx.fillStyle='#6f9a3f';ctx.fill();ctx.strokeStyle='#3f5f22';ctx.lineWidth=1.6;ctx.stroke();ctx.fillStyle='#f4f1dc';ctx.fillRect(-2.4*s,-1.3*s,4.8*s,2.2*s);ctx.restore();}
     function jar(k){
-      var x=JX[k],top=74,h=150,w=104,g=k===1?clamp((S.day-.8)/2.2,0,1):0,i,bx,by,sp;
+      var x=JX[k],top=74,h=150,w=104,g=k===1?grown():0,i,bx,by,sp;
       if(k===2){rr2(x-60,62,120,176,10);ctx.fillStyle=S.dark?'#4a5a6a':'#dfe8ee';ctx.fill();ctx.strokeStyle='#8fa6b8';ctx.lineWidth=3;ctx.stroke();}
       rr2(x-w/2,top,w,h,14);ctx.fillStyle=S.dark?'rgba(120,150,175,.55)':'rgba(228,243,251,.9)';ctx.fill();
       if(k===3){ctx.fillStyle=S.dark?'#3f6f93':'#a9d6ee';ctx.fillRect(x-w/2+3,top+26,w-6,h-40);}
@@ -77,7 +81,7 @@ NEXT.episode({
       txt(L1[k],x,264,18,S.dark?'#fff':INK,'center');txt(L2[k],x,286,17,S.dark?'#d6e4ee':GREY,'center');
     }
     function drawJars(){
-      var k,n=S.day>=1.8?5:0;
+      var k,n=grown()>0?5:0;
       ctx.fillStyle=S.dark?'#22303d':'#f6ecd6';ctx.fillRect(0,0,520,340);
       ctx.fillStyle=S.dark?'#3a2d22':'#c99a62';ctx.fillRect(0,226,520,16);
       for(k=0;k<4;k++)jar(k);
@@ -117,7 +121,7 @@ NEXT.episode({
       rr2(268,150,96,120,10);ctx.fillStyle='rgba(228,243,251,.9)';ctx.fill();ctx.fillStyle='#a9d6ee';ctx.fillRect(271,186,90,80);
       sprig(316,216,1.05,ease(S.m));rr2(268,150,96,120,10);ctx.strokeStyle='#8fb8d0';ctx.lineWidth=4;ctx.stroke();
       txt('first mint',110,308,18,INK,'center');txt('mint cutting',316,308,18,INK,'center');
-      txt('Day '+Math.round(S.m*14),448,120,28,INK,'center');txt('new roots',448,158,18,'#2f6a35','center');txt('same leaves:',448,200,18,INK,'center');txt('an exact copy',448,224,18,INK,'center');
+      txt('Day '+Math.round(S.m*14),448,120,28,INK,'center');txt(S.m<.2?'no roots yet':'new roots',448,158,18,'#2f6a35','center');txt('same leaves:',448,200,18,INK,'center');txt('an exact copy',448,224,18,INK,'center');
       txt('about 2 weeks, pretend time',260,30,17,'#8a7a5a','center','700');
     }
     api.onDraw(function(){if(S.view==='flip')drawFlip();else if(S.view==='mint')drawMint();else drawJars();});
@@ -131,11 +135,11 @@ NEXT.episode({
     {who:'rafi',face:'wow',say:'But there is no soil! And they sprouted even with the lights off!'},
     {who:'idris',face:'happy',say:'The bean carries its first food inside it. So it can start with no soil and no light. Later, when it has green leaves, it needs light to make its own food.'},
     {who:'inaya',face:'think',say:'Is that true for every seed?'},
-    {who:'idris',face:'smug',say:'A good scientist’s question. For most seeds, yes. A few kinds, like some lettuces, wait for a little light.'},
+    {who:'idris',face:'smug',say:'A good scientist’s question. For most seeds, yes. Others, like some lettuces, wait for a little light.'},
     {who:'inaya',face:'happy',holds:{inaya:'sketchbook'},say:'And the dry beans in Jar A are not dead. They are alive and resting, just like the bean seed on our Life Checklist.'},
     {who:'rafi',face:'cheer',say:'So may I eat Jar B?'},
     {who:'idris',face:'worry',say:'You may not. Jar B is evidence.'},
-    {who:'narrator',say:'Kachu has found a dandelion clock. She blows. Fluffy seeds ride the air across the Glasshouse. Three of them land in Dr Idris’s tea.'},
+    {who:'narrator',say:'Kachu has found a dandelion clock, a round, fluffy ball of seeds. She blows. The seeds float across the Glasshouse. Three of them land in Dr Idris’s tea.'},
     {who:'kachu',face:'cheer',say:'It is... DANDELION!'},
     {who:'inaya',face:'wow',say:'Kachu! For once, it really is!'},
     {who:'idris',face:'happy',say:'The tea was cold anyway. Now, a new plant with no seed at all. This piece of mint stood in water for two weeks, and it grew roots. A piece like this is called a {{cutting}}.'},
@@ -153,8 +157,8 @@ NEXT.episode({
   turn:[
     {type:'num',c:'sprout-needs',q:'Four jars hold 5 beans each, so 20 beans in all. Only the 5 beans in the damp, warm jar sprout. How many beans do not sprout?',a:15,unit:'beans',min:0,max:24,step:1,wrong:{'20':'sprout-soil'},hint:'Start with all the beans, then take away the ones that sprouted.',why:'20 - 5 = 15 beans did not sprout. Each of those three jars had something missing.'},
     {c:'sprout-needs',q:'Jar B sprouted with the lights off, on cotton wool. What does that show about beans?',opts:[{t:'They need a little sunlight to sprout',m:'sprout-light'},'They can sprout without light or soil',{t:'They find some soil in the cotton wool',m:'sprout-soil'}],a:1,hint:'Which two things did Jar B not have at all?',why:'Jar B had water, air and warmth, but no light and no soil. It still sprouted, so beans can start without those two.'},
-    {type:'teach',c:'sprout-copy',q:'Kachu is writing a label for a pot with a new mint cutting in it. Which label is right?',opts:[{t:'A mix, because it is made from two mint plants',m:'sprout-mixed'},{t:'A new kind, because pieces turn into new plants',m:'sprout-cuttingdiff'},'A copy, because it is a piece of the first mint'],a:2,hint:'How many plants did the piece come from?',why:'The cutting is a piece of one mint plant. So it grows into an exact copy of that plant.'},
-    {c:'sprout-needs',q:'Rafi plants a bean upside down by mistake. Which way will it grow?',opts:['The root bends down and the shoot bends up',{t:'The root grows up and out of the soil',m:'sprout-rootup'},{t:'It cannot grow, as it is the wrong way up',m:'sprout-drydead'}],a:0,hint:'Press Flip a bean in the toy and watch the root.',why:'Roots bend down and shoots bend up, whichever way the seed lies.'},
+    {type:'teach',c:'sprout-copy',q:'Kachu is writing a label for a pot with a new mint cutting in it. Which label is right?',opts:[{t:'A mix, because it is made from two mint plants',m:'sprout-mixed'},{t:'A new kind, because a piece changes as it grows',m:'sprout-cuttingdiff'},'A copy, because it is a piece of the first mint'],a:2,hint:'How many plants did the piece come from?',why:'The cutting is a piece of one mint plant. So it grows into an exact copy of that plant.'},
+    {c:'sprout-needs',q:'Rafi plants a bean upside down by mistake. Which way will it grow?',opts:['The root bends down and the shoot bends up',{t:'The root grows up and out of the soil',m:'sprout-rootup'},{t:'It cannot grow, as it is the wrong way up',m:'sprout-rootup'}],a:0,hint:'Think of the bean you flipped over. Which way did its root bend?',why:'Roots bend down and shoots bend up, whichever way the seed lies.'},
     {c:'sprout-needs',q:'Someone wants bean sprouts as soon as possible. What is the best plan?',opts:[{t:'Cover the beans with lots of deep water',m:'sprout-noair'},'Keep the beans damp and warm, with air',{t:'Keep the beans damp, and in the fridge',m:'sprout-cold'}],a:1,hint:'Which jar won, and what did it have?',why:'Damp gives water, the open jar gives air, and warmth does the rest. Deep water has hardly any air, and a fridge is too cold.'},
     {hard:true,c:'sprout-needs',q:'Dr Idris boiled the water for Jar D, then let it cool before he poured it in. Why did he boil it?',opts:[{t:'To keep the beans warm for three days',m:'sprout-cold'},'To help the water soak in much faster','To drive out the air mixed in the water'],a:2,hint:'What was Jar D meant to have none of?',why:'Water has a little air mixed into it. Boiling drives most of it out, so the beans in Jar D had water but hardly any air.'},
     {transfer:true,c:'sprout-needs',q:'A sack of dry wheat has stood in a dark, warm shed for months. No seed has sprouted. Why not?',opts:['The wheat is dry, so its seeds are still resting',{t:'It is dark, and wheat seeds need light to sprout',m:'sprout-light'},{t:'The seeds have dried out, so they are all dead',m:'sprout-drydead'}],a:0,hint:'Warmth: yes. Air: yes. What is missing?',why:'The sack has warmth and air but no water. The seeds are alive and resting. Farmers keep grain dry so that it does not sprout.'}
@@ -163,12 +167,12 @@ NEXT.episode({
     {type:'fill',c:'sprout-needs',q:'A pumpkin seed has water and air, but it lies in icy mud. To sprout, it still needs ___.',bank:[{t:'sunlight',m:'sprout-light'},{t:'richer soil',m:'sprout-soil'},'warmth'],a:'warmth',why:'A seed needs water, air and warmth. This one has the first two, so it waits for warmer days.'},
     {c:'sprout-needs',q:'Rain floods a field just after the peas are planted. For two weeks they lie deep under water, and none come up. Why?',opts:[{t:'They had no light to help them start',m:'sprout-light'},'They had water but hardly any air',{t:'They needed even more water to wake',m:'sprout-noair'}],a:1,why:'Seeds need air as well as water. Deep under water there is hardly any air, so the peas could not get going.'},
     {c:'sprout-copy',q:'A gardener grows 6 new plants from cuttings of one red rose. What colour will their flowers be?',opts:['Red, as each plant is a copy',{t:'Pink, as a cutting is a mix',m:'sprout-mixed'},{t:'Six colours, one for each',m:'sprout-cuttingdiff'}],a:0,why:'Each cutting is a piece of the same red rose, so each new plant is a copy with red flowers.'},
-    {c:'sprout-copy',q:'A farmer has one apple tree with perfect apples. She wants more trees just like it. What should she do?',opts:['Plant the seeds from its best apples',{t:'Join two trees to get a perfect mix',m:'sprout-mixed'},'Graft its twigs onto other apple roots'],a:2,why:'A twig is a piece of the tree, so a graft is a copy of it. A tree grown from a seed can be a little different.'}
+    {c:'sprout-copy',q:'A farmer has one apple tree with perfect apples. She wants more trees just like it. What should she do?',opts:['Plant the seeds from its best apples',{t:'Join two trees to get a perfect mix',m:'sprout-mixed'},'Graft its twigs onto other apple roots'],a:2,why:'A graft is a twig joined onto other roots. The twig is a piece of the perfect tree, so it grows into a copy. An apple tree grown from a seed is often quite different.'}
   ],
   recall:[
     {c:'cycle-metamorph',q:'A beetle grub lives in the soil and has no wings. Later, a beetle with wings climbs out. What happened?',opts:[{t:'The grub just got bigger, as a kitten does',m:'cycle-babycopy'},'Its body changed shape, by metamorphosis',{t:'A beetle ate the worm and took its place',m:'cycle-caterpillarworm'}],a:1,hint:'A grub is a larva. What happens to a larva?',why:'A grub is a beetle’s larva. It becomes a pupa, its body changes shape, and the adult beetle comes out.'},
     {c:'pollen-fruit',q:'A plum tree flowers in a week when no insects visit it. In summer it has no plums. Why?',opts:['No pollen was carried to its flowers',{t:'No bee was there to make the plums',m:'pollen-beesmake'},{t:'Its petals fell, and petals are the fruit',m:'pollen-petalsfruit'}],a:0,hint:'What do insects carry from flower to flower?',why:'With no visitors, no pollen reached the flowers. No pollen, no fruit.'},
-    {c:'water-path',q:'A big plant needs a lot of water. Which part takes most of it in?',opts:[{t:'The leaves, whenever it rains on them',m:'water-leafdrink'},{t:'The flowers, which pass it down the stem',m:'water-flowerdrink'},'The roots, through hairs in the soil'],a:2,hint:'Which part of the plant sits in damp soil?',why:'Water soaks into the tiny root hairs from the soil. Then it climbs up the stem to the leaves.'}
+    {c:'water-path',q:'A big plant needs a lot of water. Which part takes most of it in?',opts:[{t:'The leaves, whenever it rains on them',m:'water-leafdrink'},{t:'The flowers, which pass it down the stem',m:'water-flowerdrink'},'The roots, through hairs in the soil'],a:2,hint:'After the rain has soaked away, where is the water?',why:'Water soaks into the tiny root hairs from the soil. Then it climbs up the stem to the leaves.'}
   ],
   gadget:{id:'sprout-jar',name:'Sprout Jar',line:'A jar, damp cotton wool and a bean: water, air and warmth do the rest.'},
   next:{beats:[

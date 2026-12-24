@@ -29,7 +29,7 @@ var kit=function(num){return '<path d="M34 100 Q60 90 86 100 L88 112 Q60 102 32 
 var byWorld=function(list){return {fn:function(f,h){var w=ART.ctx&&ART.ctx.world,i={w1:1,w2:2,w3:3,w4:4}[w]||0;return (i===2&&list[5]&&veiled()?list[5]:list[i])(f,h);}};};
 /* the bee veil: a thin see-through net from the hat brim to the shoulders. Worn by everyone who stands in the orchard, where the hives are */
 function veiled(){return !!(ART.ctx&&ART.ctx.scene==='orchard');}
-function veil(top){return '<path d="M18 '+top+' Q12 70 22 104 Q60 118 98 104 Q108 70 102 '+top+'" fill="#ffffff" fill-opacity=".2" stroke="#b9b29c" stroke-opacity=".85" stroke-width="2"/><path d="M31 '+(top+4)+' Q27 70 34 107 M46 '+(top+6)+' V110 M74 '+(top+6)+' V110 M89 '+(top+4)+' Q93 70 86 107 M16 48 Q60 58 104 48 M15 88 Q60 98 105 88" fill="none" stroke="#b9b29c" stroke-opacity=".35" stroke-width="1"/>';}
+function veil(top){return '<path d="M18 '+top+' Q12 70 22 104 Q60 118 98 104 Q108 70 102 '+top+'" fill="#ffffff" fill-opacity=".09" stroke="#b9b29c" stroke-opacity=".9" stroke-width="2"/><path d="M31 '+(top+4)+' Q27 70 34 107 M46 '+(top+6)+' V110 M74 '+(top+6)+' V110 M89 '+(top+4)+' Q93 70 86 107 M16 48 Q60 58 104 48 M15 88 Q60 98 105 88" fill="none" stroke="#b9b29c" stroke-opacity=".35" stroke-width="1"/>';}
 
 /* Dr Idris: white hair and short white beard, glasses, green cardigan, hand lens on a cord */
 var ID={skin:'#a0663e',hair:'short',hairCol:'#e6e2da',beard:true,glasses:true,top:'#6a8f4e',topDark:'#4f6d39',bottom:'#7a6a58',shoes:'#4a3424'};
@@ -265,8 +265,8 @@ ART.scenes.orchard=function(o){
   h+=r(0,258,800,26,'#b8b0a0')+'<g stroke="#9a9282" stroke-width="2"><path d="M0 271 H800"/><path d="M40 258 v13 M120 258 v13 M200 258 v13 M280 258 v13 M360 258 v13 M440 258 v13 M520 258 v13 M600 258 v13 M680 258 v13 M760 258 v13 M80 271 v13 M160 271 v13 M240 271 v13 M320 271 v13 M400 271 v13 M480 271 v13 M560 271 v13 M640 271 v13 M720 271 v13"/></g>'
     +r(0,284,800,56,'#6fb36a');
   for(i=0;i<22;i++)h+=c((i*89+20)%800,292+((i*37)%40),2.8,['#fff','#f2c94c','#e9a8b8'][i%3]);
-  /* white beehives on stands (right) */
-  [[630,0],[690,0],[746,0]].forEach(function(a){var x=a[0];h+=r(x-16,300,5,14,BR)+r(x+11,300,5,14,BR)+r(x-18,274,38,28,'#f6f4ec',2)+r(x-18,254,38,20,'#fbfaf4',2)+'<path d="M'+(x-18)+' 274 H'+(x+20)+'" stroke="#d8d4c4" stroke-width="2"/>'+r(x-10,296,22,4,'#3a2a1a',2)+'<path d="M'+(x-24)+' 254 L'+x+' 240 L'+(x+26)+' 254Z" fill="#b4bec8"/>'+c(x-22,290,1.6,'#f2b134')+c(x+26,284,1.6,'#f2b134');});
+  /* three white beehives on stands: the first one stands where a phone still shows it, behind Kachu */
+  [[549,-26],[640,0],[712,0]].forEach(function(a){var x=a[0];h+='<g transform="translate(0 '+a[1]+')">'+r(x-16,300,5,14,BR)+r(x+11,300,5,14,BR)+r(x-18,274,38,28,'#f6f4ec',2)+r(x-18,254,38,20,'#fbfaf4',2)+'<path d="M'+(x-18)+' 274 H'+(x+20)+'" stroke="#d8d4c4" stroke-width="2"/>'+r(x-10,296,22,4,'#3a2a1a',2)+'<path d="M'+(x-24)+' 254 L'+x+' 240 L'+(x+26)+' 254Z" fill="#b4bec8"/>'+c(x-22,290,1.6,'#f2b134')+c(x+26,284,1.6,'#f2b134')+'</g>';});
   return h+tint(o)+(o.inner||'');
 };
 
