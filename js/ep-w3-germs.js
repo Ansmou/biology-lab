@@ -6,14 +6,14 @@
 (function(){
 PL.word({id:'pathogen',w:'pathogen',say:'PATH-uh-jun',room:'3.7',mean:'A germ that causes illness.',ex:'Soap washes pathogens off your hands.',root:'From two Greek words: pathos, suffering, and a word for "making".',formal:'A pathogen is an organism that causes disease.'});
 PL.word({id:'bacteria',w:'bacteria',say:'bak-TEER-ee-uh',room:'3.7',mean:'Tiny living things, each made of one cell with no nucleus. Some cause illness, but most do no harm, and many help us.',ex:'You need a microscope to see bacteria.',root:'From a Greek word, bakterion, which means a little rod. For just one, say bacterium.',formal:'Bacteria are single-celled organisms (prokaryotes) that have no nucleus.'});
-PL.word({id:'vaccine',w:'vaccine',say:'VAK-seen',room:'3.7',mean:'A medicine that teaches your white blood cells to know a germ before they ever meet the real one.',ex:'After the vaccine, Rafi had a plaster on his arm and a biscuit in his hand.',root:'From a Latin word, vacca, a cow. The first vaccine used a mild cow illness to protect people from a worse one.',formal:'A vaccine contains weakened pathogens or parts of them, which cause the body to make antibodies and memory cells.'});
+PL.word({id:'vaccine',w:'vaccine',say:'VAK-seen',room:'3.7',mean:'A medicine that teaches your white blood cells to know a germ before they ever meet the real one.',ex:'After the vaccine, Rafi had a plaster on his arm and a biscuit in his hand.',root:'From a Latin word, vacca, a cow. The first vaccine used a mild cow illness to protect people from a worse one.',formal:'A vaccine contains weakened or dead pathogens, or parts of them, which cause the body to make antibodies and memory cells.'});
 
 NEXT.concept({id:'germ-spread',name:'How germs get about',world:'w3',room:'3.7',sum:'Pathogens are germs that cause illness. They spread by touch, in coughs and sneezes, on shared things, in dirty food and water, and on some animals. Most bacteria do no harm, and many help us.',dinner:'How many ways could a germ get from one person to another in this room?',home:'Wash your hands with soap while you sing a song that lasts 20 seconds. Do the backs, the thumbs and between the fingers.'});
-NEXT.concept({id:'germ-defence',name:'The body’s defenders',world:'w3',room:'3.7',sum:'Skin, nose hairs, mucus and stomach acid keep germs out. White blood cells fight the ones that get in. Clean hands, clean water and vaccines help them.',dinner:'Which defenders does your body have, from the outside to the inside?',home:'Draw a castle for your body. Put in the walls (skin), the traps (nose hairs and mucus), the moat (stomach acid) and the guards (white blood cells).'});
+NEXT.concept({id:'germ-defence',name:'The body’s defenders',world:'w3',room:'3.7',sum:'Skin, nose hairs, mucus and stomach acid help to keep germs out. White blood cells fight the ones that get in. Clean hands, clean water and vaccines help them.',dinner:'Which defenders does your body have, from the outside to the inside?',home:'Draw a castle for your body. Put in the walls (skin), the traps (nose hairs and mucus), the moat (stomach acid) and the guards (white blood cells).'});
 
-NEXT.misc({id:'germ-allbad',c:'germ-spread',kid:'Most bacteria do us no harm. Some turn milky foods into yoghurt, and some live in your gut and help you.',parent:'Your child may think all bacteria are harmful.',talk:'Ask: what turns fresh milk into yoghurt? Does yoghurt make us ill?'});
-NEXT.misc({id:'germ-quickrinse',c:'germ-defence',kid:'A quick rinse leaves lots of germs behind. Soap and 20 seconds of rubbing wash them off.',parent:'Your child may think a splash of water is enough.',talk:'Ask: if your hands are oily, does a quick splash clean them? What does soap do?'});
-NEXT.misc({id:'germ-vaccinesick',c:'germ-defence',kid:'It is easy to think a vaccine gives you the illness. It holds a weakened or dead germ, or a harmless part of one, for the body to practise on.',parent:'Your child may think a vaccine makes you ill so that you get better.',talk:'Ask: why does a team play a practice match before the real one?'});
+NEXT.misc({id:'germ-allbad',c:'germ-spread',kid:'Most bacteria do us no harm. Some turn milk into yoghurt, and some live in your gut and help you.',parent:'Your child may think all bacteria are harmful.',talk:'Ask: what turns fresh milk into yoghurt? Does yoghurt make us ill?'});
+NEXT.misc({id:'germ-quickrinse',c:'germ-defence',kid:'A quick rinse leaves lots of germs behind. Soap and 20 seconds of rubbing wash most of them off.',parent:'Your child may think a splash of water is enough.',talk:'Ask: if your hands are oily, does a quick splash clean them? What does soap do?'});
+NEXT.misc({id:'germ-vaccinesick',c:'germ-defence',kid:'It is easy to think a vaccine gives you the illness. Most hold a weakened or dead germ, or a harmless part of one, for the body to practise on.',parent:'Your child may think a vaccine makes you ill so that you get better.',talk:'Ask: why does a team play a practice match before the real one?'});
 NEXT.misc({id:'germ-sharebottle',c:'germ-spread',kid:'People can pass on a germ before they feel ill. That is why each Hawk needs a bottle.',parent:'Your child may think sharing is safe if the other person looks well.',talk:'Ask: can you tell by looking whether somebody has a germ?'});
 NEXT.misc({id:'germ-seeable',c:'germ-spread',kid:'Germs are far too small to see. Hands that look clean can still have lots of them.',parent:'Your child may think germs are visible, or that clean-looking means germ-free.',talk:'Ask: how do scientists see bacteria? Could you see them on a spoon?'});
 NEXT.misc({id:'germ-bactnucleus',c:'germ-spread',kid:'Your cells have a nucleus. A bacterium is one small cell without a nucleus.',parent:'Your child may think bacteria are built just like our own cells.',talk:'Ask: what is the control room of your cells called? Do bacteria have one?'});
@@ -25,7 +25,7 @@ NEXT.episode({
   hook:[
     {who:'narrator',say:'Next day, at the clinic. One water bottle stands alone in the middle of the table. Nobody wants to sit next to it.'},
     {who:'rafi',face:'worry',say:'Are there germs in there? Are they bugs? Do they have legs? Shall I fetch my net?'},
-    {who:'shabnam',face:'smug',say:'Put the net down, Hawk. In this clinic, a bug is an insect. The things that make us ill are germs, and they are far too small for a net.'},
+    {who:'shabnam',face:'smug',say:'Put the net down, Hawk. In this clinic, a bug is an insect. Most sore throats come from germs, and germs are far too small for a net.'},
     {who:'inaya',face:'think',holds:{inaya:'sketchbook'},say:'Three Hawks have sore throats. And eleven of us drank from that bottle.'},
     {who:'shabnam',face:'happy',say:'The three are at home, resting and telling each other jokes on the phone. They will be fine.'},
     {who:'kachu',face:'smug',say:'Kachu... has own dish. Kachu... does not... share.'},
@@ -46,7 +46,7 @@ NEXT.episode({
     function total(){var n=0;G.forEach(function(g){n+=letIn(g);});return n;}
     api.button('Germs arrive! ▶',function(){S.p=0;S.inn=0;S.days=null;S.run={vac:S.vac,lets:G.map(letIn),tot:total()};api.say('Twelve cartoon germs, three for each gate. Who gets in?');},'go big');
     [['Soap, 20 seconds','soap'],['Nose hairs and mucus','nose'],['Stomach acid','acid'],['Plaster on the cut','plaster']].forEach(function(q){
-      api.toggle(q[0],function(on){S.def[q[1]]=on;S.p=-1;S.inn=null;S.days=null;});});
+      api.toggle(q[0],function(on){S.def[q[1]]=on;S.p=-1;S.inn=null;S.days=null;api.say(q[0]+': '+(on?'on':'off')+'. Now press Germs arrive.');});});
     api.toggle('Vaccine',function(on){S.vac=on;S.p=-1;S.inn=null;S.days=null;api.say(on?'The white blood cells have had a practice match. They know this germ now.':'The white blood cells have not met this germ yet.');});
     var A=2.6;   /* seconds of the arrival; the catching takes 5 s (6 pretend days) or 1.7 s (2 pretend days) */
     api.onTick(function(dt){
@@ -72,7 +72,7 @@ NEXT.episode({
       if(S.vac){ctx.save();ctx.translate(108,176);ctx.rotate(-.65);rr2(-12,-6,24,12,5);ctx.fillStyle='#f1c9a0';ctx.fill();ctx.strokeStyle='#a8703a';ctx.lineWidth=1.5;ctx.stroke();ctx.restore();}
       if(S.def.plaster){ctx.save();ctx.translate(276,206);ctx.rotate(.5);rr2(-13,-6,26,12,5);ctx.fillStyle='#f1c9a0';ctx.fill();ctx.strokeStyle='#a8703a';ctx.lineWidth=1.5;ctx.stroke();ctx.restore();}else line2(270,202,281,210,'#c0533a',4);
       if(S.def.soap){circ(58,198,8,'rgba(232,246,255,.95)','#8fb8d0',1.5);circ(76,194,10,'rgba(232,246,255,.95)','#8fb8d0',1.5);circ(66,218,9,'rgba(232,246,255,.95)','#8fb8d0',1.5);circ(84,214,7,'rgba(232,246,255,.95)','#8fb8d0',1.5);}
-      if(S.def.nose){line2(168,92,166,100,'#3a2a1a',2);line2(172,93,172,101,'#3a2a1a',2);line2(176,92,178,100,'#3a2a1a',2);}
+      if(S.def.nose){line2(169,90,168,94,'#3a2a1a',2);line2(172,91,172,96,'#3a2a1a',2);line2(175,90,176,94,'#3a2a1a',2);}
     }
     api.onDraw(function(){
       var i,j,g,u,x,y,n,idx=0,c,done;
@@ -97,20 +97,20 @@ NEXT.episode({
     });
   },
   reveal:[
-    {who:'shabnam',face:'happy',scene:'clinic',say:function(E){return E.pred==='yes'?'You said water washes them away. A quick rinse gets rid of a few, but lots of germs hold on. Soap and 20 seconds of rubbing is what does it.':'You said he needs soap and more time. Quite right, Hawk! Soap and 20 seconds of rubbing wash the germs off.';}},
+    {who:'shabnam',face:'happy',scene:'clinic',say:function(E){return E.pred==='yes'?'You said water washes them away. A quick rinse gets rid of a few, but lots of germs hold on. Soap and 20 seconds of rubbing wash most of them off. (In our game soap stops them all, to keep it simple.)':'You said he needs soap and more time. Quite right, Hawk! Soap and 20 seconds of rubbing wash most of them off. (In our game soap stops them all, to keep it simple.)';}},
     {who:'shabnam',face:'think',say:'A germ that causes illness is called a {{pathogen}}. Some pathogens are {{bacteria}}: tiny living things, each just one cell, with no nucleus. Others are viruses, which are smaller still.'},
     {who:'rafi',face:'think',say:'So all bacteria are baddies?'},
-    {who:'shabnam',face:'happy',say:'No! Most do no harm, and many are helpful. Some of them turn milky foods into yoghurt. Some live in your gut and help you with your food.'},
+    {who:'shabnam',face:'happy',say:'No! Most do no harm, and many are helpful. Some of them turn milk into yoghurt. Some live in your gut and help you with your food.'},
     {who:'inaya',face:'think',holds:{inaya:'sketchbook'},say:'I have a list of how the bad ones get about. By touch. In a cough or a sneeze. On a shared bottle. In dirty water or food. On flies.'},
-    {who:'idris',face:'happy',say:'But your body is a castle. Skin is the wall. Little hairs and sticky mucus in the nose are the traps. And there is acid in your stomach that kills many germs.'},
+    {who:'idris',face:'happy',say:'But your body is a bit like a castle. Skin is the wall. Little hairs and sticky mucus in the nose are the traps. And there is acid in your stomach that kills many germs.'},
     {who:'shabnam',face:'happy',say:'If a few still get in, white blood cells go after them. Some of them swallow germs whole!'},
     {who:'rafi',face:'cheer',say:'Like me with samosas!'},
-    {who:'shabnam',face:'think',say:'And a {{vaccine}} is like a practice match for those white blood cells. It holds weakened or dead germs, or harmless bits of them. So the body learns what the real germ looks like.'},
+    {who:'shabnam',face:'think',say:'And a {{vaccine}} is like a practice match for those white blood cells. Most vaccines hold weakened or dead germs, or harmless bits of them. So the body learns what the real germ looks like.'},
     {who:'rafi',face:'worry',say:'But does it give you the illness?'},
-    {who:'shabnam',face:'happy',say:'No. Your arm may feel sore for a day or so. Then, if the real germ comes along, your body knows it and fights it fast.'},
+    {who:'shabnam',face:'happy',say:'No. Your arm may be sore for a day or two, and you may feel a bit tired. That soon passes. Then, if the real germ comes along, your body knows it and can fight it fast.'},
     {who:'kachu',face:'smug',say:'Kachu’s shell... is a wall... too.'},
     {who:'idris',face:'happy',say:'The best wall in the garden, Kachu.'},
-    {who:'narrator',say:'Rafi goes to wash his hands with soap. He sings while he does it. Five minutes later, he is on verse nine.'},
+    {who:'narrator',say:'Rafi goes to wash his hands with soap. He sings while he does it. Five minutes later, the tap is off, his hands are dry, and he is on verse nine.'},
     {who:'rafi',face:'cheer',say:'Rule 9: samosas! With WASHED hands!'},
     {who:'inaya',face:'smug',say:'Rule 7 comes first: "One water bottle each, washed."'},
     {who:'shabnam',face:'smug',say:'Washing hands, clean water and vaccines help our body’s defenders to stop germs.'}
@@ -118,14 +118,14 @@ NEXT.episode({
   why:[
     {q:'But WHY does soap work better than water?',a:'Germs stick to the oil on your skin. Soap lifts off the oil, and the rubbing and rinsing carry the germs away with it.'},
     {q:'But WHY do we need vaccines, if we have white blood cells?',a:'The first time they meet a germ, white blood cells need some days to learn how to beat it. A vaccine lets them learn before the real germ comes.'},
-    {q:'Why sneeze into my elbow?',a:'A sneeze sends out lots of tiny drops, and germs can ride in them. Your elbow catches the drops, and you do not touch things with your elbow.'}
+    {q:'Why sneeze into a tissue, or into my elbow?',a:'A sneeze sends out lots of tiny drops, and germs can ride in them. A tissue or your elbow catches the drops. That keeps them off your hands, which touch so many things.'}
   ],
   turn:[
-    {type:'teach',c:'germ-defence',q:'Kachu says: "A vaccine puts the illness into you, so it is better not to have one." What do you tell her?',opts:[{t:'You are right: it gives you a small illness',m:'germ-vaccinesick'},'No: it lets your body practise on a safe copy',{t:'No: it is a soap that washes your insides',m:'germ-quickrinse'}],a:1,hint:'What does a team play before the real match?',why:'A vaccine holds weakened or dead germs, or harmless parts of them. White blood cells learn from it, and then they fight the real germ fast.'},
+    {type:'teach',c:'germ-defence',q:'Kachu says: "A vaccine puts the illness into you, so it is better not to have one." What do you tell her?',opts:[{t:'You are right: it gives you a small illness',m:'germ-vaccinesick'},'No: it lets your body practise in a safe way','No: it is a soap that washes your insides'],a:1,hint:'What does a team play before the real match?',why:'Most vaccines hold weakened or dead germs, or harmless parts of them. White blood cells learn from these, and then they can fight the real germ fast.'},
     {type:'fill',c:'germ-spread',q:'A germ that causes illness is called a ___.',bank:['pathogen',{t:'vaccine',m:'germ-vaccinesick'},'vitamin'],a:'pathogen',hint:'One of these protects you, and one of these is in fruit.',why:'A pathogen is a germ that causes illness. A vaccine helps the body to fight it.',uses:['pathogen']},
     {c:'germ-spread',q:'What are bacteria?',opts:[{t:'Little insects that you can see on dirty hands',m:'germ-seeable'},{t:'Cells just like ours, each with a nucleus in it',m:'germ-bactnucleus'},'Tiny living things made of one cell, no nucleus'],a:2,hint:'Far too small to see, and missing a control room.',why:'Each bacterium is one tiny cell with no nucleus. You need a microscope to see it.'},
     {c:'germ-spread',q:'Your friend feels fine and offers you a drink from his bottle. What is the best plan?',opts:['Use your own: people can spread germs and feel well',{t:'Take a sip: a person who feels fine has no germs',m:'germ-sharebottle'},{t:'Look inside first, and drink if you see no germs',m:'germ-seeable'}],a:0,hint:'Did the first Hawk with a sore throat know that a germ was in the bottle?',why:'People can pass on a germ before they feel ill, and nobody can see it. One bottle each is safest.'},
-    {c:'germ-defence',q:'You have been digging in the garden, and now it is lunchtime. What should you do?',opts:[{t:'Rinse your hands quickly under the tap',m:'germ-quickrinse'},'Wash your hands with soap for 20 seconds',{t:'Just eat, if your hands look quite clean',m:'germ-seeable'}],a:1,hint:'What did soap do at the hand gate?',why:'Soap and 20 seconds of rubbing wash germs off, even the ones on hands that look clean.'},
+    {c:'germ-defence',q:'You have been digging in the garden, and now it is lunchtime. What should you do?',opts:[{t:'Rinse your hands quickly under the tap',m:'germ-quickrinse'},'Wash your hands with soap for 20 seconds',{t:'Just eat, if your hands look quite clean',m:'germ-seeable'}],a:1,hint:'Can you tell by looking whether all the germs are gone?',why:'Soap and 20 seconds of rubbing wash germs off, even the ones on hands that look clean.'},
     {type:'num',hard:true,c:'germ-defence',q:'Hand washing should last 20 seconds. Rafi’s samosa song lasts 5 seconds. How many times should he sing it?',a:4,unit:'times',min:0,max:10,step:1,hint:'Count in fives until you get to 20.',why:'5 + 5 + 5 + 5 = 20, so he sings it 4 times.'},
     {transfer:true,c:'germ-spread',q:'A label on a pot of yoghurt says "contains live bacteria". Is the yoghurt bad for you?',opts:[{t:'Yes: all bacteria make people ill',m:'germ-allbad'},{t:'Yes: you could see them wriggling',m:'germ-seeable'},'No: many kinds of bacteria are helpful'],a:2,hint:'Are all bacteria pathogens?',why:'Yoghurt is made with the help of friendly bacteria. Only some kinds of bacteria cause illness.'}
   ],
@@ -133,7 +133,7 @@ NEXT.episode({
     {c:'germ-spread',q:'Somebody sneezes on a crowded bus, and does not cover it. How can the germs reach other people?',opts:['In tiny drops that people breathe in',{t:'They cannot, unless you can see them',m:'germ-seeable'},'They walk along the seats on six legs'],a:0,why:'A sneeze sends out tiny drops that can carry germs. Other people may breathe them in, or touch them.'},
     {c:'germ-spread',q:'A cook has a cold. Why should she wash her hands with soap before she cuts up fruit?',opts:[{t:'So that her hands look clean and tidy',m:'germ-seeable'},'So that germs do not get on the fruit','So that the fruit tastes a bit sweeter'],a:1,why:'Germs from her hands could get on the fruit, and then into other people. Soap washes them off.'},
     {type:'fill',c:'germ-defence',q:'When germs get past the skin, ___ blood cells find them and fight them.',bank:['red',{t:'blue',m:'heart-blueblood'},'white'],a:'white',why:'White blood cells fight germs. Red blood cells carry oxygen.'},
-    {c:'germ-defence',q:'A girl had a measles vaccine last year. Now she meets the real measles germ. What is likely to happen?',opts:['Her body knows the germ and beats it fast',{t:'The vaccine makes her ill with it once more',m:'germ-vaccinesick'},{t:'The vaccine rinses the germ off her skin',m:'germ-quickrinse'}],a:0,why:'Her white blood cells have practised. They know the germ, so they can fight it quickly, and she will most likely stay well.'}
+    {c:'germ-defence',q:'A girl had a measles vaccine last year. Now she meets the real measles germ. What is likely to happen?',opts:['Her body knows the germ and beats it fast',{t:'The vaccine makes her ill with it once more',m:'germ-vaccinesick'},'The vaccine rinses the germ off her skin'],a:0,why:'Her white blood cells have practised. They know the germ, so they can fight it quickly, and she will most likely stay well.'}
   ],
   recall:[
     {c:'nerve-reflex',q:'A cold, wet leaf lands on your neck, and you jump before you think. What was that?',opts:[{t:'A decision, made by your brain first',m:'nerve-reflexthink'},{t:'A hormone, going round in the blood',m:'nerve-hormonenerve'},'A reflex, with the thinking left out'],a:2,hint:'Which came first, the jump or the thought?',why:'A reflex is a fast action that comes before the thinking.'},
@@ -143,7 +143,7 @@ NEXT.episode({
   gadget:{id:'soap-bar',name:'Soap Bar',line:'Twenty seconds of bubbles: the cheapest shield in the world.'},
   next:{beats:[
     {who:'narrator',scene:'clinic',say:'Now every Hawk has a bottle with a name on it. Dr Idris is writing the last label. Then he stops, and his nose twitches.'},
-    {who:'idris',face:'worry',say:'Ah... ah... ATCHOO! Oh dear. I think I have a cold.'},
+    {who:'idris',face:'worry',say:'Ah... ah... ATCHOO! Into my elbow, you see. Oh dear. I think I have a cold.'},
     {who:'rafi',face:'wow',say:'Quick! The strongest germ-killing medicine you have!'},
     {who:'shabnam',face:'smug',say:'Which medicine, Hawk?'},
     {who:'inaya',face:'think',say:'And tomorrow is Friday. Match day. Smoky day.'}

@@ -352,8 +352,10 @@ ART.scenes.pitch=function(o){
   var h='<defs>'+lin('bgPiS','#8fd0f5','#f4efd6')+'</defs>',i;
   h+=r(0,0,800,200,'url(#bgPiS)')+clouds(.8)+p('M0 150 Q160 100 320 140 T640 130 T800 120 V210 H0Z','#a9d9a0');
   [30,120,330,480,570,770].forEach(function(x,i){h+=pine(x,178,66+i%3*10,22);});
-  /* fence with a bonfire heap behind (unlit) */
-  h+=r(600,150,150,50,'#7a5230',6)+'<g stroke="#5a3a22" stroke-width="5" stroke-linecap="round"><path d="M610 196 L700 160 M700 196 L620 158 M640 198 L740 170 M730 198 L650 176 M660 156 L720 196"/></g><g fill="#a8683a"><rect x="612" y="180" width="130" height="12" rx="6"/><rect x="626" y="166" width="100" height="12" rx="6"/></g>';
+  /* fence with a heap of leaves behind it (unlit; it stands where a phone still shows its edge). A beat with sky:'smoke' lights it: the case is solved */
+  h+='<g transform="translate(-72 0)">'+r(600,150,150,50,'#7a5230',6)+'<g stroke="#5a3a22" stroke-width="5" stroke-linecap="round"><path d="M610 196 L700 160 M700 196 L620 158 M640 198 L740 170 M730 198 L650 176 M660 156 L720 196"/></g><g fill="#a8683a"><rect x="612" y="180" width="130" height="12" rx="6"/><rect x="626" y="166" width="100" height="12" rx="6"/></g></g>';
+  if(o.sky==='smoke')h+='<path d="M552 158 q-10 -20 6 -34 q0 12 10 16 q2 -12 10 -18 q10 18 2 36z" fill="#f2a03a"/><path d="M560 158 q-4 -12 4 -20 q8 8 6 20z" fill="#ffd34d"/>'
+    +'<g fill="none" stroke-linecap="round"><path d="M566 118 Q540 88 500 96 T410 84 T300 98 T150 86" stroke="#8a8f94" stroke-width="34" opacity=".5"/><path d="M566 124 Q530 104 480 112 T370 104 T220 116 T90 108" stroke="#a9aeb2" stroke-width="24" opacity=".55"/><path d="M566 112 Q560 84 520 70 T400 58 T260 70" stroke="#c3c7ca" stroke-width="20" opacity=".5"/></g>';
   h+=r(0,190,800,8,'#8a5a34')+'<g fill="#a8683a">';
   for(i=0;i<14;i++)h+=r(i*60+10,176,7,34);
   h+='</g><path d="M0 188 H800 M0 200 H800" stroke="#8a5a34" stroke-width="4"/>';

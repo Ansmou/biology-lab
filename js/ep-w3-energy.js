@@ -12,7 +12,7 @@ NEXT.concept({id:'resp-recipe',name:'The recipe that releases energy',world:'w3'
 NEXT.misc({id:'resp-breathing',c:'resp-cells',kid:'Breathing moves air in and out of the lungs. Respiration happens inside cells, and gets energy out of food.',parent:'This is the most common mix-up in the topic: your child may use the word respiration to mean breathing.',talk:'Ask: which one happens in the lungs, and which one happens in the cells of your toes?'});
 NEXT.misc({id:'resp-lungsonly',c:'resp-cells',kid:'Toes, ears, brain, heart: living cells everywhere respire. The lungs just bring in the oxygen.',parent:'Your child may think respiration happens only in the lungs.',talk:'Ask: a leg muscle needs energy. Does it wait for the lungs to make it, or does it get it out of food itself?'});
 NEXT.misc({id:'resp-plantsno',c:'resp-cells',kid:'Plants respire too, day and night. In daylight they make their food as well.',parent:'Your child may think that plants make food instead of respiring.',talk:'Ask: a plant grows at night too. Where does it get the energy from?'});
-NEXT.misc({id:'resp-energymade',c:'resp-recipe',kid:'It is easy to say that cells make energy. The energy was in the food all along, and respiration releases it.',parent:'Your child may say that energy is made or created.',talk:'Ask: if you eat nothing, can your body still get energy for ever? So where does it come from?'});
+NEXT.misc({id:'resp-energymade',c:'resp-recipe',kid:'It is easy to say that cells make energy. The energy was in the food all along, and respiration releases it.',parent:'Your child may say that energy is made or created.',talk:'Ask: a torch cannot shine without a battery in it. What do your cells need before they can release any energy?'});
 NEXT.misc({id:'resp-oxygenout',c:'resp-recipe',kid:'Oxygen goes into this recipe. Carbon dioxide and water come out of it.',parent:'Your child may mix up what goes in and what comes out, or mix respiration up with photosynthesis.',talk:'Ask: which gas do we breathe in to use, and which one do we breathe out as waste?'});
 NEXT.misc({id:'resp-restnone',c:'resp-cells',kid:'Even asleep, your heart beats and your body stays warm. That takes energy, so the cells go on respiring.',parent:'Your child may think that respiration happens only during exercise.',talk:'Ask: what is your body still doing while you sleep? Where does that energy come from?'});
 
@@ -21,7 +21,7 @@ NEXT.episode({
   concepts:['resp-cells','resp-recipe'],words:['respiration','glucose'],
   scene:'pitch',
   hook:[
-    {who:'narrator',say:'Monday evening on the pitch. Nurse Shabnam is busy at the clinic, but she has left her whistle on the bench. Kachu is sitting on it. Peep.'},
+    {who:'narrator',say:'Tuesday evening on the pitch. Nurse Shabnam is busy at the clinic, but she has left her whistle on the bench. Kachu is sitting on it. Peep.'},
     {who:'kachu',face:'smug',say:'Kachu... is... in charge.'},
     {who:'rafi',face:'cheer',say:'Two laps! No warm-up! As fast as I can! Watch me GO!'},
     {who:'narrator',say:'Lap one: Rafi is a rocket. Lap two: Rafi is a rocket that has stopped for a sit-down.'},
@@ -51,7 +51,7 @@ NEXT.episode({
     function hexa(x,y,r){var i;ctx.beginPath();for(i=0;i<6;i++)ctx.lineTo(x+r*Math.cos(i*PI/3),y+r*Math.sin(i*PI/3));ctx.closePath();ctx.fillStyle='#ffd34d';ctx.fill();ctx.strokeStyle='#c9912f';ctx.lineWidth=2;ctx.stroke();}
     function spark(x,y,s){var i,a;ctx.strokeStyle='#ff9a2f';ctx.lineWidth=4;ctx.lineCap='round';for(i=0;i<8;i++){a=i*PI/4+S.t*2;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*7*s,y+Math.sin(a)*7*s);ctx.lineTo(x+Math.cos(a)*17*s,y+Math.sin(a)*17*s);ctx.stroke();}circ(x,y,8*s,'#ffe27a');}
     api.onDraw(function(){
-      var leaf=S.leaf,puff=S.sp>=4.4&&S.sp<6.4,sprint=S.sp>=0,k=leaf?2:sprint?(puff?6:S.sp>=6.4?3:7):K[S.pace],i,u,my,x,ox,p=sprint&&S.sp<6.4?2:sprint?0:S.pace;
+      var leaf=S.leaf,puff=S.sp>=4.4&&S.sp<6.4,sprint=S.sp>=0,k=leaf?2:sprint?(puff?6:S.sp>=6.4?3:7):K[S.pace],i,u,my,x,ox,p=sprint?2:S.pace,w=sprint?clamp((S.sp-6.4)/1.5,0,1):0,br=Math.round(BRE[p]-(sprint?w*(BRE[2]-BRE[0]):0)),he=Math.round(HEA[p]-(sprint?w*(HEA[2]-HEA[0]):0));   /* at rest after a sprint, both numbers come down bit by bit */
       ctx.fillStyle=leaf?'#26324a':'#f6ecd6';ctx.fillRect(0,0,520,340);
       if(leaf){circ(474,38,20,'#f4f1d8');circ(466,34,18,'#26324a');for(i=0;i<9;i++)circ(30+i*46,14+(i*29)%36,1.8,'#fff');}
       /* the cell */
@@ -60,7 +60,7 @@ NEXT.episode({
       circ(330,118,19,'#b98ac9','#7a4a8a',3);
       /* dots: in from the left, a spark in the middle, out to the right */
       for(i=0;i<k;i++){
-        u=(S.ph+i/k)%1;my=124+((i*53)%5)*24;ox=!(puff&&i%2===1);
+        u=(S.ph+i/k)%1;my=170+((i*53)%4)*19;ox=!(puff&&i%2===1);
         if(u<.46){x=-14+u/.46*(236+14);hexa(x,my-9,9);if(ox)circ(x,my+11,7.5,'#4a9fe0','#fff',1.5);}
         else if(u<.58){if(ox)spark(250,my,1+Math.sin((u-.46)/.12*PI)*.5);else{hexa(250,my-9,9);txt('?',250,my+20,20,'#a2371f','center');}}
         else if(ox){x=262+(u-.58)/.42*272;circ(x,my-9,7.5,'#8a8f96','#fff',1.5);circ(x,my+11,6.5,'#a9dcf5','#4a9fe0',1.5);}
@@ -71,10 +71,10 @@ NEXT.episode({
       circ(506,100,6.5,'#8a8f96','#fff',1);txt('carbon',494,98,17,leaf?'#fff':INK,'right');txt('dioxide',494,116,17,leaf?'#fff':INK,'right');circ(506,142,6,'#a9dcf5','#4a9fe0',1);txt('water',494,148,17,leaf?'#fff':INK,'right');
       if(!leaf){
         panel(8,8,164,58,'#fffaf0','#cdb98c');txt(sprint?(S.sp<4.4?'Sprint!':S.sp<6.4?'Puffed out!':'Resting...'):NM[S.pace],90,46,25,puff?'#a2371f':INK,'center');
-        panel(180,8,162,58,'#fffaf0','#cdb98c');txt(String(BRE[p]),226,48,30,'#2e6ea8','center');txt('breaths',298,34,17,GREY,'center');txt('a minute',298,54,17,GREY,'center');
-        panel(350,8,162,58,'#fffaf0','#cdb98c');txt(String(HEA[p]),396,48,30,'#e2574c','center');txt('heartbeats',463,34,17,GREY,'center');txt('a minute',463,54,17,GREY,'center');
+        panel(180,8,162,58,'#fffaf0','#cdb98c');txt(String(br),226,48,30,'#2e6ea8','center');txt('breaths',298,34,17,GREY,'center');txt('a minute',298,54,17,GREY,'center');
+        panel(350,8,162,58,'#fffaf0','#cdb98c');txt(String(he),381,48,30,'#e2574c','center');txt('heartbeats',463,34,17,GREY,'center');txt('a minute',463,54,17,GREY,'center');
       }
-      if(puff){panel(136,148,248,42,'#fff','#a2371f');txt('Not enough oxygen!',260,176,21,'#a2371f','center');}
+      if(puff){panel(136,104,170,46,'#fff','#a2371f');txt('Not enough',221,123,18,'#a2371f','center');txt('oxygen!',221,143,18,'#a2371f','center');}
       if(S.rec){panel(8,284,504,30,'#fffaf0','#cdb98c');txt('glucose + oxygen → carbon dioxide + water',260,305,18,INK,'center');}
       else txt('energy released: the orange sparks',260,304,17,leaf?'#ffd9a0':'#a2571f','center');
       txt('pretend numbers, not real size',260,332,17,leaf?'#c9d3e6':'#8a7a5a','center','700');
@@ -83,9 +83,9 @@ NEXT.episode({
   reveal:[
     {who:'idris',face:'happy',scene:'pitch',say:function(E){
       if(E.pred==='lungs')return 'You said in the lungs, and nowhere else. The lungs bring in the oxygen. But the energy is released in living cells, all over the body.';
-      if(E.pred==='run')return 'You said in the legs, when we run. Leg cells do it, and they do it faster when you run. But so does every other living cell, even at rest.';
+      if(E.pred==='run')return 'You said in the legs, when we run. Leg cells do it, and they do it faster when you run. But every other living cell does it too, even at rest.';
       return 'You said in living cells, everywhere. Yes! Legs, brain, ears and toes: each cell gets energy out of food for itself.';}},
-    {who:'idris',face:'happy',say:'Remember how food is cut into tiny bits? One of those bits is a simple sugar called {{glucose}}. The blood takes it to every cell.'},
+    {who:'idris',face:'happy',say:'Remember how food is cut into tiny bits? One of those bits is a simple sugar called {{glucose}}. The blood takes it to cells all over the body.'},
     {who:'idris',face:'think',say:'Inside the cell, glucose meets oxygen. Energy is released, and carbon dioxide and water come out. That is called {{respiration}}.'},
     {who:'inaya',face:'happy',holds:{inaya:'sketchbook'},say:'I have drawn it as a recipe card. In: glucose and oxygen. Out: carbon dioxide and water. Released: energy!'},
     {who:'rafi',face:'think',say:'So respiration is a long word for breathing?'},
@@ -99,7 +99,7 @@ NEXT.episode({
     {who:'kachu',face:'wow',say:'Kachu... is at WORK? Then Kachu... needs... a nap.'},
     {who:'inaya',face:'smug',say:'Riddle time! I am not breathing, though I need air. In every living cell, I am always there.'},
     {who:'idris',face:'worry',say:'My tea has gone cold again. It has no warmth left to release.'},
-    {who:'inaya',face:'happy',say:'Line 5 of the charter: "Warm up and pace yourself: muscles need food and air."'},
+    {who:'inaya',face:'happy',say:'A warm-up gets the heart and lungs going before the hard part starts. So line 5 of the charter is: "Warm up and pace yourself: muscles need food and air."'},
     {who:'idris',face:'smug',say:'So: living cells get energy from food, using oxygen. That is respiration. Breathing just brings in the air.'}
   ],
   why:[
@@ -123,11 +123,11 @@ NEXT.episode({
     {c:'resp-recipe',q:'A cell has just used some glucose and oxygen. What does it send out as waste?',opts:[{t:'Fresh oxygen, ready to use again',m:'resp-oxygenout'},{t:'Some new energy that it has made',m:'resp-energymade'},'Carbon dioxide, and some water too'],a:2,why:'Carbon dioxide and water come out of the recipe. The blood takes the carbon dioxide to the lungs, and you breathe it out.'}
   ],
   recall:[
-    {c:'lung-exchange',q:'Somebody blows up a party balloon. What is the air inside it like?',opts:['It has more carbon dioxide than room air',{t:'It is just the same as the air in the room',m:'lung-co2kept'},{t:'It has no oxygen left in it whatever',m:'lung-nooxygenout'}],a:0,hint:'The air has been inside somebody’s lungs. What was swapped there?',why:'In the lungs, some oxygen went into the blood and carbon dioxide came out. So breathed-out air has less of one and more of the other.'},
+    {c:'lung-exchange',q:'Somebody blows up a party balloon. What is the air inside it like?',opts:['It has more carbon dioxide than room air',{t:'It is just the same as the air in the room',m:'lung-co2kept'},{t:'It has no oxygen left in it at all',m:'lung-nooxygenout'}],a:0,hint:'The air has been inside somebody’s lungs. What was swapped there?',why:'In the lungs, some oxygen went into the blood and carbon dioxide came out. So breathed-out air has less of one and more of the other.'},
     {c:'lung-breathing',q:'You breathe in. Which way does your diaphragm move?',opts:[{t:'Up, to push the air inside',m:'lung-diaphragmup'},'Down, to make more room',{t:'It stays still: lungs pull',m:'lung-lungsmuscle'}],a:1,hint:'Which way gives the lungs more space?',why:'The diaphragm moves down, the lungs have more room, and air comes in.'},
     {c:'heart-pump',q:'The heart has two sides. Where does the left side send the blood?',opts:[{t:'To the lungs and no further',m:'heart-sidesswap'},'Back to the same side again','Round the body, to the cells'],a:2,hint:'The other side sends it to the lungs. This side has the longer trip.',why:'The left side pumps blood round the whole body. The right side pumps it to the lungs.'}
   ],
-  gadget:{id:'jog-counter',name:'Jog Counter',line:'Faster legs, faster breaths: every cell is asking for more.'},
+  gadget:{id:'jog-counter',name:'Jog Counter',line:'Faster legs, faster breaths: the muscle cells are asking for more.'},
   next:{beats:[
     {who:'narrator',scene:'pitch',say:'Inaya kicks one last ball at the goal. Rafi watches it come. He watches it go past. Then he jumps.'},
     {who:'rafi',face:'worry',say:'I was up very late last night, watching a match on TV.'},

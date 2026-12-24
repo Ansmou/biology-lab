@@ -1,6 +1,6 @@
 # Biology
 
-Biology is a set of story lessons for children aged 8 to 12. At Dr Idris's Glasshouse in Chinar Hill Garden, children solve cases about living things, cells, plants, animal groups, life cycles, flowers, seeds and genes. It is a first look that builds ideas children meet later at IGCSE and O Level.
+Biology is a set of story lessons for children aged 8 to 12. At Dr Idris's Glasshouse in Chinar Hill Garden, children solve cases about living things, cells, plants, animal groups, life cycles, flowers, seeds, genes and how the body works. It is a first look that builds ideas children meet later at IGCSE and O Level.
 
 Part of Learn with Famza: https://ansmou.github.io/learnwithfamza/
 
@@ -11,6 +11,7 @@ Part of Learn with Famza: https://ansmou.github.io/learnwithfamza/
 - It gives a first grounding in the ideas. It does not cover a full syllabus.
 - Home activities use plants, water, food and safe kitchen things, and are meant to be done with a grown-up.
 - Some numbers in the toys are pretend, and the screen says so.
+- Chapters about food, germs and medicines give general knowledge, not medical advice.
 - Human reproduction and puberty are not in the app: they are left for families.
 
 ## Run it on your own computer

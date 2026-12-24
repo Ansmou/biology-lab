@@ -5,7 +5,7 @@
 (function(){
 PL.word({id:'artery',w:'artery',say:'AR-tuh-ree',room:'3.3',mean:'A tube that carries blood away from the heart.',ex:'You can feel the pulse of an artery at your wrist.',root:'From a Greek word, arteria. For more than one, say arteries.',formal:'An artery is a blood vessel that carries blood away from the heart.'});
 PL.word({id:'vein',w:'vein',say:'VAYN',room:'3.3',mean:'A tube that brings blood back to the heart.',ex:'The blood came back from the legs in a vein.',root:'From a Latin word, vena, which means a blood tube.',formal:'A vein is a blood vessel that carries blood towards the heart.'});
-PL.word({id:'circulation',w:'circulation',say:'sur-kyuh-LAY-shun',room:'3.3',mean:'The trip of the blood, round and round the body, pumped by the heart.',ex:'Skipping gets your circulation going faster.',root:'From a Latin word, circulus, which means a small ring.',formal:'The circulatory system is a system of blood vessels with a pump, the heart, that moves blood round the body.'});
+PL.word({id:'circulation',w:'circulation',say:'sur-kyuh-LAY-shun',room:'3.3',mean:'The trip of the blood, round and round the body, pumped by the heart.',ex:'Skipping gets your circulation going faster.',root:'From a Latin word, circulus, which means a ring or a circle.',formal:'The circulatory system is a system of blood vessels with a pump, the heart, that moves blood round the body.'});
 
 NEXT.concept({id:'heart-pump',name:'A pump with two loops',world:'w3',room:'3.3',sum:'The heart is a muscle that pumps blood. Its right side sends blood to the lungs, and its left side sends it round the body. Blood carries food and oxygen to the cells and takes waste away.',dinner:'Blood has been called a bus. What gets on, what gets off, and where?',home:'With a grown-up, find your pulse with two fingers on the inside of your wrist. Count for one minute sitting down, then again after ten star jumps.'});
 NEXT.concept({id:'heart-vessels',name:'Arteries away, veins back',world:'w3',room:'3.3',sum:'Arteries carry blood away from the heart and veins bring it back. Blood is red all the way round, and darker red when it has less oxygen. The heart beats faster in exercise.',dinner:'Which way does the blood go in an artery, and which way in a vein?',home:'Make a fist and squeeze it once a second. How long can you go on? Your heart does this all day and all night.'});
@@ -24,7 +24,7 @@ NEXT.episode({
   hook:[
     {who:'narrator',say:'Late afternoon on the football pitch. The Hawks are skipping with ropes. Rafi has somehow tied his to the goalpost.'},
     {who:'shabnam',face:'cheer',say:'Good evening, Hawks! PEEEP! Oh dear. Sorry. That whistle is louder than I am. Now, who asked if blood has a bus?'},
-    {who:'rafi',face:'cheer',say:'Me! And you said it has a pump. Where? Can I see it?'},
+    {who:'rafi',face:'cheer',say:'Me! And Dr Idris says it has a pump. Where? Can I see it?'},
     {who:'shabnam',face:'happy',say:'You cannot see it, but you can hear it. I will hold the end on your shirt. Now listen.'},
     {who:'rafi',face:'wow',say:'Lub-dub. Lub-dub. Is that ME? I have a drummer in there!'},
     {who:'kachu',face:'think',say:'Kachu’s heart... is also... a bit late.'},
@@ -42,7 +42,7 @@ NEXT.episode({
     var L=[0],i;for(i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
     var TOT=L[P.length-1],N=24,LUNG=(L[5]+L[6])/2,BODY=(L[11]+L[12])/2;
     S.pos=0;S.on=false;S.skip=false;S.names=true;S.ph=0;S.beats=0;S.said=false;S.t=0;
-    api.button('Start pumping ▶',function(){S.on=true;S.beats=0;S.said=false;},'go big');
+    api.button('Start pumping ▶',function(){S.on=true;S.beats=0;S.said=false;api.say('Small blue dots are oxygen, picked up at the lungs. Small yellow dots are food. The blood drops both off in the body.');},'go big');
     api.toggle('Skipping',function(on){S.skip=on;api.say(on?'Skipping: '+SKIP+' beats a minute. The muscles need more food and oxygen, so the heart speeds up.':'Resting: '+REST+' beats a minute.');});
     api.toggle('Hide the names',function(on){S.names=!on;});
     api.onTick(function(dt){
@@ -65,11 +65,11 @@ NEXT.episode({
       /* the heart, facing you */
       ctx.save();ctx.translate(165,171);ctx.scale(1-sq,1-sq);
       ctx.beginPath();ctx.moveTo(0,50);ctx.bezierCurveTo(-74,8,-62,-52,-26,-46);ctx.bezierCurveTo(-8,-44,0,-32,0,-26);ctx.bezierCurveTo(0,-32,8,-44,26,-46);ctx.bezierCurveTo(62,-52,74,8,0,50);ctx.closePath();
-      ctx.fillStyle='#e8867e';ctx.fill();ctx.strokeStyle='#a8322a';ctx.lineWidth=4;ctx.stroke();line2(0,-26,0,48,'#a8322a',4);line2(-47,-6,-4,-6,'#c0564c',3);line2(4,-6,47,-6,'#c0564c',3);ctx.restore();
+      ctx.fillStyle='#e8867e';ctx.fill();ctx.strokeStyle='#a8322a';ctx.lineWidth=4;ctx.stroke();line2(0,-26,0,48,'#a8322a',4);ctx.restore();
       for(j=0;j<N;j++){q=at(S.pos+j/N);circ(q[0],q[1],6.5,bright(q[2])?BR:DK,'#fff',1.5);}
       /* food and oxygen dropped off at the body, oxygen picked up at the lungs */
-      if(S.on){for(j=0;j<4;j++){var a=(S.t*.7+j*.25)%1;ctx.globalAlpha=1-a;circ(118+j*32,286-a*12,3.5,j%2?'#f2b134':'#4a9fe0');circ(118+j*32,60-(1-a)*14,3.5,'#4a9fe0');ctx.globalAlpha=1;}}
-      txt('lungs',165,36,18,INK,'center');txt('body',165,315,18,INK,'center');
+      if(S.on){for(j=0;j<4;j++){var a=(S.t*.7+j*.25)%1;ctx.globalAlpha=1-a;circ(118+j*32,286-a*12,3.5,j%2?'#f2b134':'#4a9fe0');circ(118+j*32,62-a*14,3.5,'#4a9fe0');ctx.globalAlpha=1;}}
+      txt('lungs',165,32,18,INK,'center');txt('body',165,319,18,INK,'center');
       txt('heart’s',46,166,17,GREY,'center');txt('right side',46,186,17,GREY,'center');txt('heart’s',286,166,17,GREY,'center');txt('left side',286,186,17,GREY,'center');
       if(S.names){txt('artery',80,102,17,'#a2371f','right');txt('vein',252,102,17,'#a2371f','left');txt('vein',80,244,17,'#a2371f','right');txt('artery',252,244,17,'#a2371f','left');
         txt('away ↑',80,122,17,GREY,'right');txt('↓ back',252,122,17,GREY,'left');txt('back ↑',80,264,17,GREY,'right');txt('↓ away',252,264,17,GREY,'left');}
@@ -84,7 +84,7 @@ NEXT.episode({
     });
   },
   reveal:[
-    {who:'shabnam',face:'happy',scene:'pitch',say:function(E){return E.pred==='slower'?'You said slower, to save energy. It is the other way round, Hawk. Busy muscles need more, so the heart speeds up.':'You said faster. Spot on, Hawk! Busy muscles need more, so the heart speeds up.';}},
+    {who:'shabnam',face:'happy',scene:'pitch',say:function(E){return E.pred==='slower'?'You said slower, to save energy. It is the other way round, Hawk. Busy muscles need more, so the heart speeds up.':'You said faster. Quite right, Hawk! Busy muscles need more, so the heart speeds up.';}},
     {who:'shabnam',face:'happy',say:'Your heart is a muscle, about as big as your own fist. It has four rooms inside. When it squeezes, it pushes blood out into tubes.'},
     {who:'idris',face:'think',say:'A tube that carries blood away from the heart is an {{artery}}. A tube that brings it back is a {{vein}}.'},
     {who:'inaya',face:'smug',holds:{inaya:'sketchbook'},say:'A for artery, A for away. I shall never mix them up again.'},
@@ -108,16 +108,16 @@ NEXT.episode({
     {q:'Does the heart ever have a rest?',a:'It has a tiny rest between one beat and the next. But it goes on beating day and night, even while you sleep.'}
   ],
   turn:[
-    {type:'teach',c:'heart-pump',q:'Kachu asks: "What is my heart for?" What do you tell her?',opts:[{t:'It pumps oxygen round the body, and nothing else',m:'heart-oxygenonly'},{t:'It pushes blood once round, lungs and body in one go',m:'heart-oneloop'},'It pumps blood that carries food and oxygen about'],a:2,hint:'What does the "bus" drop off, and how many loops does it make?',why:'The heart pumps blood. The blood brings food and oxygen to the cells and takes waste away, in two loops.'},
-    {type:'fill',c:'heart-vessels',q:'The tubes that bring blood back to the heart are called ___.',bank:['veins',{t:'arteries',m:'heart-arteryback'},'lungs'],a:'veins',hint:'A is for "away". So what is the other word?',why:'Veins bring blood back to the heart. Arteries carry it away.',uses:['vein']},
+    {type:'teach',c:'heart-pump',q:'Kachu asks: "What is a heart for?" What do you tell her?',opts:[{t:'It pumps oxygen round the body, and nothing else',m:'heart-oxygenonly'},{t:'It pushes blood once round, lungs and body in one go',m:'heart-oneloop'},'It pumps blood that carries food and oxygen about'],a:2,hint:'What does the "bus" drop off, and how many loops does it make?',why:'The heart pumps blood. The blood brings food and oxygen to the cells and takes waste away, in two loops.'},
+    {type:'fill',c:'heart-vessels',q:'The tubes that bring blood back to the heart are called ___.',bank:['veins',{t:'arteries',m:'heart-arteryback'},'lungs'],a:'veins',hint:'Remember the trick: A is for "away".',why:'Veins bring blood back to the heart. Arteries carry it away.',uses:['vein']},
     {c:'heart-vessels',q:'Blood on its way back from the legs has less oxygen in it. What colour is it?',opts:[{t:'Blue, as in books',m:'heart-blueblood'},'Red, but darker','Clear, like water'],a:1,hint:'What did Nurse Shabnam say about the drawings?',why:'Blood is red all the way round. With less oxygen in it, it is a darker red.'},
     {c:'heart-pump',q:'Which side of the heart sends blood to the lungs?',opts:['The heart’s right side',{t:'The heart’s left side',m:'heart-sidesswap'},{t:'Neither: blood skips the lungs',m:'heart-oneloop'}],a:0,hint:'The other side has the longer trip, all the way to the toes.',why:'The right side sends blood to the lungs to pick up oxygen. The left side sends it round the body.'},
-    {c:'heart-pump',q:'Blood passes a busy leg muscle. What does it drop off there?',opts:[{t:'Oxygen, and nothing else',m:'heart-oxygenonly'},'Food and oxygen, for the cells','Waste, for the muscle to keep'],a:1,hint:'Cells need two things. One comes from lungs, one from lunch.',why:'Blood brings both food and oxygen to the cells. It takes their waste away.'},
+    {c:'heart-pump',q:'Blood passes a busy leg muscle. What does it drop off there?',opts:[{t:'Oxygen, and nothing else',m:'heart-oxygenonly'},'Food and oxygen, for the cells','Waste, for the muscle to keep'],a:1,hint:'Where did the tiny bits of food go, after the small intestine?',why:'Blood brings both food and oxygen to the cells. It takes their waste away.'},
     {type:'num',hard:true,c:'heart-vessels',q:'You count 20 beats in 15 seconds. A minute is four lots of 15 seconds. How many beats is that in one minute?',a:80,unit:'beats',min:0,max:160,step:10,hint:'Add up four lots of 20.',why:'20 + 20 + 20 + 20 = 80 beats in a minute.'},
     {transfer:true,c:'heart-vessels',q:'A girl on a bicycle rides from a flat road up a steep hill. What happens to her pulse?',opts:[{t:'It slows down, to save energy for the hill',m:'heart-slowexercise'},'It stays the same until she gets off','It speeds up, as her legs are working harder'],a:2,hint:'What do hard-working muscles need more of?',why:'Her leg muscles need more food and oxygen, so her heart beats faster. She can feel that in her pulse.'}
   ],
   more:[
-    {c:'heart-vessels',q:'Blood runs down an artery to your foot. How does it get back to your heart?',opts:['It goes back in the veins',{t:'It turns round in the same artery',m:'heart-arteryback'},{t:'It stays there until you run',m:'heart-slowexercise'}],a:0,why:'Arteries take blood away from the heart. Veins bring it home again.'},
+    {c:'heart-vessels',q:'Blood runs down an artery to your foot. How does it get back to your heart?',opts:['It goes back in the veins',{t:'It turns round in the same artery',m:'heart-arteryback'},'It stays there until you run'],a:0,why:'Arteries take blood away from the heart. Veins bring it home again.'},
     {c:'heart-vessels',q:'A boy’s pulse is 85 beats a minute on the sofa. He plays chase for five minutes. Which pulse fits now?',opts:[{t:'60 beats a minute',m:'heart-slowexercise'},'125 beats a minute','85 beats a minute'],a:1,why:'Playing chase makes his muscles work hard, so his heart beats faster. 125 is the only number that has gone up.'},
     {c:'heart-pump',q:'Blood has just picked up oxygen in the lungs. Where does it go next?',opts:[{t:'Straight to the toes',m:'heart-oneloop'},{t:'Into the heart’s right side',m:'heart-sidesswap'},'Back to the heart'],a:2,why:'Blood goes back to the heart first, into its left side. Then it gets a push for the trip round the body.'},
     {type:'fill',c:'heart-pump',q:'The heart is made of ___, and it squeezes to push the blood along.',bank:['bone','muscle','fat'],a:'muscle',why:'The heart is a strong muscle. It squeezes, rests for a moment and squeezes again, all through your life.'}
