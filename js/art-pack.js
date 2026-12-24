@@ -3,7 +3,7 @@
    Scenes: glasshouse (home; the salt-water mangrove bed shows in World 1 only), meadow, potting, orchard, stream, kitchen (dressed for baking in World 4),
    clinic, pitch, forest, compost. Every scene ends with o.inner.
    Props: 4 world crates, 7 things the cast hold, and one gadget picture per chapter (kebab-case of the gadget name).
-   Outfits per world (ART.ctx.world): W1 garden aprons, W2 sun hats, W3 Hillside Hawks kit, W4 autumn jackets. */
+   Outfits per world (ART.ctx.world): W1 garden aprons, W2 sun hats (with bee veils in the orchard), W3 Hillside Hawks kit, W4 autumn jackets. */
 (function(){
 'use strict';
 
@@ -26,7 +26,10 @@ var puffy=function(fill,edge){return '<path d="M24 108 Q60 94 96 108 L100 148 Q6
 var beanie=function(crown,band,pom){return '<path d="M35 32 Q35 8 60 8 Q85 8 85 32Z" fill="'+crown+'"/><rect x="32" y="24" width="56" height="10" rx="5" fill="'+band+'"/>'+(pom?c(60,7,6,pom):'');};
 var kit=function(num){return '<path d="M34 100 Q60 90 86 100 L88 112 Q60 102 32 112Z" fill="#f4f1e8"/><path d="M30 126 H90 M29 140 H91" stroke="#f4f1e8" stroke-width="5"/><text x="60" y="152" font-size="22" font-weight="700" text-anchor="middle" fill="#f4f1e8" font-family="Quicksand,Segoe UI,sans-serif">'+num+'</text>'
   +'<rect x="38" y="156" width="19" height="16" rx="3" fill="#f4f1e8"/><rect x="63" y="156" width="19" height="16" rx="3" fill="#f4f1e8"/><rect x="40" y="172" width="15" height="14" fill="#2f8f4a"/><rect x="65" y="172" width="15" height="14" fill="#2f8f4a"/><path d="M40 176 H55 M65 176 H80" stroke="#f4f1e8" stroke-width="2.4"/>';};
-var byWorld=function(list){return {fn:function(f,h){var w=ART.ctx&&ART.ctx.world,i={w1:1,w2:2,w3:3,w4:4}[w]||0;return list[i](f,h);}};};
+var byWorld=function(list){return {fn:function(f,h){var w=ART.ctx&&ART.ctx.world,i={w1:1,w2:2,w3:3,w4:4}[w]||0;return (i===2&&list[5]&&veiled()?list[5]:list[i])(f,h);}};};
+/* the bee veil: a thin see-through net from the hat brim to the shoulders. Worn by everyone who stands in the orchard, where the hives are */
+function veiled(){return !!(ART.ctx&&ART.ctx.scene==='orchard');}
+function veil(top){return '<path d="M18 '+top+' Q12 70 22 104 Q60 118 98 104 Q108 70 102 '+top+'" fill="#ffffff" fill-opacity=".2" stroke="#b9b29c" stroke-opacity=".85" stroke-width="2"/><path d="M31 '+(top+4)+' Q27 70 34 107 M46 '+(top+6)+' V110 M74 '+(top+6)+' V110 M89 '+(top+4)+' Q93 70 86 107 M16 48 Q60 58 104 48 M15 88 Q60 98 105 88" fill="none" stroke="#b9b29c" stroke-opacity=".35" stroke-width="1"/>';}
 
 /* Dr Idris: white hair and short white beard, glasses, green cardigan, hand lens on a cord */
 var ID={skin:'#a0663e',hair:'short',hairCol:'#e6e2da',beard:true,glasses:true,top:'#6a8f4e',topDark:'#4f6d39',bottom:'#7a6a58',shoes:'#4a3424'};
@@ -36,7 +39,8 @@ ART.cast.idris=byWorld([
   ART.person(Object.assign({},ID,{shoes:'#3f8f5a',extra:apron('#c9a46a','#a8844a')+idCord})),
   ART.person(Object.assign({},ID,{extra:IDX+sunhat('#6a8f4e')})),
   ART.person(Object.assign({},ID,{extra:IDX+p('M34 98 Q60 112 88 96 L94 108 Q62 126 30 112Z','#2f8f4a')+p('M30 112 Q36 130 32 150 L42 148 Q42 128 40 112Z','#2f8f4a')+p('M33 114 L42 118 M32 126 L41 130 M32 138 L41 142','none','#f4f1e8',2.6)})),
-  ART.person(Object.assign({},ID,{shoes:'#5a3b22',extra:puffy('#b5562f','#8e3f1f')+p('M34 98 Q60 112 88 96 L94 108 Q62 126 30 112Z','#c9a02a')+p('M30 112 Q36 130 32 150 L42 148 Q42 128 40 112Z','#c9a02a')+idCord}))
+  ART.person(Object.assign({},ID,{shoes:'#5a3b22',extra:puffy('#b5562f','#8e3f1f')+p('M34 98 Q60 112 88 96 L94 108 Q62 126 30 112Z','#c9a02a')+p('M30 112 Q36 130 32 150 L42 148 Q42 128 40 112Z','#c9a02a')+idCord})),
+  ART.person(Object.assign({},ID,{extra:IDX+veil(26)+sunhat('#6a8f4e')}))
 ]);
 
 /* Rafi: curly black hair, orange T-shirt, navy trousers, green trainers, bug net */
@@ -46,7 +50,8 @@ ART.cast.rafi=byWorld([
   ART.person(Object.assign({},RF,{shoes:'#3f8f5a',extra:apron('#4a8fa8','#37748a')})),
   ART.person(Object.assign({},RF,{extra:sunhat('#e76f51')})),
   ART.person(Object.assign({},RF,{top:'#2f8f4a',topDark:'#f4f1e8',bottom:skinOf(RF),shoes:'#f2f2f2',extra:kit(7)})),
-  ART.person(Object.assign({},RF,{shoes:'#5a3b22',extra:puffy('#d9a02f','#b07e1c')+'<path d="M48 99 Q60 114 72 99 L73 105 Q60 118 47 105Z" fill="#e76f51"/>'+beanie('#2a9d8f','#f4efe6',null)+c(44,10,6.5,'#2a9d8f')+c(76,10,6.5,'#2a9d8f')+c(44,10,3,'#f4b6a0')+c(76,10,3,'#f4b6a0')}))
+  ART.person(Object.assign({},RF,{shoes:'#5a3b22',extra:puffy('#d9a02f','#b07e1c')+'<path d="M48 99 Q60 114 72 99 L73 105 Q60 118 47 105Z" fill="#e76f51"/>'+beanie('#2a9d8f','#f4efe6',null)+c(44,10,6.5,'#2a9d8f')+c(76,10,6.5,'#2a9d8f')+c(44,10,3,'#f4b6a0')+c(76,10,3,'#f4b6a0')})),
+  ART.person(Object.assign({},RF,{extra:veil(26)+sunhat('#e76f51')}))
 ]);
 function skinOf(o){return o.skin;}
 
@@ -58,15 +63,18 @@ ART.cast.inaya=byWorld([
   ART.person(Object.assign({},IN,{shoes:'#3f8f5a',extra:apron('#e08a6a','#c06c4c')+p('M31 36 Q60 24 89 36 L89 44 Q60 32 31 44Z','#f2b134')+plait('#221a16')})),
   ART.person(Object.assign({},IN,{extra:INX+sunhat('#5e60ce')})),
   ART.person(Object.assign({},IN,{top:'#2f8f4a',topDark:'#f4f1e8',bottom:skinOf(IN),shoes:'#f2f2f2',extra:kit(10)+plait('#221a16')})),
-  ART.person(Object.assign({},IN,{shoes:'#5a3b22',extra:puffy('#8a3a5c','#6a2744')+neckScarf('#f2b134')+plait('#221a16')+beanie('#f1ede4','#d8cfb8','#f1ede4')}))
+  ART.person(Object.assign({},IN,{shoes:'#5a3b22',extra:puffy('#8a3a5c','#6a2744')+neckScarf('#f2b134')+plait('#221a16')+beanie('#f1ede4','#d8cfb8','#f1ede4')})),
+  ART.person(Object.assign({},IN,{extra:INX+veil(26)+sunhat('#5e60ce')}))
 ]);
 
 /* Guests */
 ART.cast.nasreen={fn:ART.person({skin:'#9c6a45',hair:'hijab',scarf:'#3a7d44',top:'#d9a441',topDark:'#6b4f2a',bottom:'#4a4a3a',shoes:'#2f2f2f',
   extra:'<path d="M38 102 L82 102 L90 158 L30 158Z" fill="#7a5a30"/><path d="M40 104 L52 96 M80 104 L68 96" stroke="#5a4020" stroke-width="3" stroke-linecap="round" fill="none"/><rect x="46" y="130" width="28" height="18" rx="3" fill="#5a4020"/>'
   +c(26,147,8,'#7fae5a')+c(94,147,8,'#7fae5a')+'<path d="M20 140 H32 M88 140 H100" stroke="#5f8f3f" stroke-width="3" stroke-linecap="round"/>'})};
-ART.cast.yusuf={fn:ART.person({skin:'#b07a52',hair:'cap',capCol:'#e9e2d0',hairCol:'#c8c8c4',beard:true,top:'#f4f1e8',topDark:'#c9c2b0',bottom:'#6b5a3e',shoes:'#3a2a1a',
-  extra:'<path d="M60 100 V156" stroke="#c9c2b0" stroke-width="2.6"/><rect x="38" y="126" width="18" height="16" rx="3" fill="none" stroke="#c9c2b0" stroke-width="2"/><rect x="64" y="126" width="18" height="16" rx="3" fill="none" stroke="#c9c2b0" stroke-width="2"/><path d="M34 98 Q60 112 86 98" fill="none" stroke="#c9c2b0" stroke-width="3"/>'})};
+var YU={skin:'#b07a52',hair:'cap',capCol:'#e9e2d0',hairCol:'#c8c8c4',beard:true,top:'#f4f1e8',topDark:'#c9c2b0',bottom:'#6b5a3e',shoes:'#3a2a1a',
+  extra:'<path d="M60 100 V156" stroke="#c9c2b0" stroke-width="2.6"/><rect x="38" y="126" width="18" height="16" rx="3" fill="none" stroke="#c9c2b0" stroke-width="2"/><rect x="64" y="126" width="18" height="16" rx="3" fill="none" stroke="#c9c2b0" stroke-width="2"/><path d="M34 98 Q60 112 86 98" fill="none" stroke="#c9c2b0" stroke-width="3"/>'};
+var yusufPlain=ART.person(YU),yusufVeil=ART.person(Object.assign({},YU,{extra:YU.extra+veil(26)+sunhat('#c9a050')}));
+ART.cast.yusuf={fn:function(f,h){return (veiled()?yusufVeil:yusufPlain)(f,h);}};
 ART.cast.shabnam={fn:ART.person({skin:'#b8825a',hair:'bun',hairCol:'#2a1a12',top:'#3c8dbc',topDark:'#2b6a8f',bottom:'#1f2a44',shoes:'#f2f2f2',
   extra:'<path d="M60 100 V156" stroke="#2b6a8f" stroke-width="2.4"/><path d="M34 98 Q60 112 86 98 L90 106 Q60 122 30 106Z" fill="#ffffff"/>'
   +'<path d="M46 102 Q60 136 74 102" fill="none" stroke="#e6e6e6" stroke-width="2"/><rect x="56" y="128" width="9" height="12" rx="3" fill="#f2b134"/><rect x="52" y="124" width="17" height="6" rx="2" fill="#f7cd62"/>'})};
