@@ -104,6 +104,6 @@ NEXT.episode({
     {who:'yusuf',face:'smug',say:'In three weeks. From Row 2.'},
     {who:'kachu',face:'cheer',scene:'glasshouse',say:'Kachu... solved it. It was... the cold... the whole time.'},
     {who:'idris',face:'happy',say:'Next, football! Nurse Shabnam says the Hawks keep running out of puff...'}
-  ],teaser:'What’s for Dinner?'}
+  ],teaser:'What’s for Dinner?',to:'w3-dinner'}
 });
 })();
