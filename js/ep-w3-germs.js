@@ -107,7 +107,7 @@ NEXT.episode({
     {who:'rafi',face:'cheer',say:'Like me with samosas!'},
     {who:'shabnam',face:'think',say:'And a {{vaccine}} is like a practice match for those white blood cells. Most vaccines hold weakened or dead germs, or harmless bits of them. So the body learns what the real germ looks like.'},
     {who:'rafi',face:'worry',say:'But does it give you the illness?'},
-    {who:'shabnam',face:'happy',say:'No. Your arm may be sore for a day or two, and you may feel a bit tired. That soon passes. Then, if the real germ comes along, your body knows it and can fight it fast.'},
+    {who:'shabnam',face:'happy',say:'No. Your arm may be sore for two or three days, and you may feel a bit hot or tired. That soon passes. Then, if the real germ comes along, your body knows it and can fight it fast.'},
     {who:'kachu',face:'smug',say:'Kachu’s shell... is a wall... too.'},
     {who:'idris',face:'happy',say:'The best wall in the garden, Kachu.'},
     {who:'narrator',say:'Rafi goes to wash his hands with soap. He sings while he does it. Five minutes later, the tap is off, his hands are dry, and he is on verse nine.'},

@@ -31,7 +31,7 @@ NEXT.episode({
     {who:'yusuf',face:'happy',say:'It is clover today, Kachu. But my bees love dandelions too. And no bee is a thief. She and the flower have a deal. Each one gets something.'},
     {who:'rafi',face:'think',say:'Wait, wait, wait. Row 1 has no apricots. So... did the apricot flowers need the bees?'}
   ],
-  predict:{q:'In spring, no bee or other visitor comes to an apricot flower. What happens there?',c:'pollen-fruit',truth:'none',opts:[
+  predict:{q:'In spring, no bee or other visitor comes to one of Baba Yusuf’s apricot flowers. What happens there?',c:'pollen-fruit',truth:'none',opts:[
     {k:'none',label:'No apricot grows',icon:'<svg viewBox="0 0 100 100"><path d="M6 40 Q50 24 94 36" fill="none" stroke="#6b4426" stroke-width="8" stroke-linecap="round"/><path d="M50 33 V52" stroke="#6b4426" stroke-width="4" stroke-linecap="round"/><ellipse cx="30" cy="46" rx="7" ry="13" fill="#64b058" transform="rotate(24 30 46)"/><ellipse cx="72" cy="44" rx="7" ry="13" fill="#4f9a47" transform="rotate(-20 72 44)"/></svg>'},
     {k:'grows',label:'An apricot grows anyway',icon:'<svg viewBox="0 0 100 100"><path d="M6 40 Q50 24 94 36" fill="none" stroke="#6b4426" stroke-width="8" stroke-linecap="round"/><path d="M50 33 V46" stroke="#6b4426" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="64" r="19" fill="#f5a13c" stroke="#c97a1c" stroke-width="3"/><path d="M50 46 Q42 64 50 82" fill="none" stroke="#c97a1c" stroke-width="2.5"/><ellipse cx="26" cy="46" rx="7" ry="13" fill="#64b058" transform="rotate(24 26 46)"/></svg>',m:'pollen-nopollen'}]},
   toyTip:'Press Fly the bee and wait for summer. Then change the weather, or bag 5 flowers, and fly her again. You can also tap one flower to send her there.',
@@ -167,7 +167,7 @@ NEXT.episode({
     {q:'But WHY are so many petals bright?',a:'Insects find bright, sweet-smelling flowers easily. They come to drink the nectar, and they leave with pollen on them.'},
     {q:'But WHY does grass have no bright petals?',a:'The wind carries its pollen, and the wind does not look for colours. Grass makes lots of light, dusty pollen that can blow a long way.'},
     {q:'Does the bee know she is helping the flower?',a:'Probably not. She is looking for food. Some pollen sticks to her fuzz, and she carries it to the next flower.'},
-    {q:'Does every fruit need pollen?',a:'Most kinds do. A few can grow without it, such as the bananas in shops. They have no hard seeds inside.'}
+    {q:'Does every fruit need pollen?',a:'Most kinds do. Some apricot trees can use their own pollen, so a few fruits may grow with no visitor. A few fruits need no pollen at all, such as the bananas in shops. They have no hard seeds inside.'}
   ],
   turn:[
     {type:'num',c:'pollen-fruit',q:'In the toy, it is a warm day. 10 flowers are open, and 5 of them are in bags that keep bees out. How many become apricots?',a:5,unit:'apricots',min:0,max:12,step:1,wrong:{'10':'pollen-nopollen'},hint:'Which flowers can the bee reach?',why:'The bee reaches the 5 flowers with no bag. Those get pollen, so 5 become apricots. The other 5 get none.'},
