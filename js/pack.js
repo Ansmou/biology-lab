@@ -64,7 +64,7 @@ window.PACK={
   helper:null,
 
   /* ---- the grown-ups page ---- */
-  grownups:{note:'A first look at biology from the basics, in short stories with toys. Foundation coverage only, mapped to Cambridge IGCSE Biology 0610 Core topics; it does not prepare for an exam. Human reproduction and puberty are not in the app: they are left for families. Every “try it at home” idea is meant to be done with a grown-up. Some numbers in the toys are pretend, and the screen says so. The chapters about food, germs and medicines give general knowledge, not medical advice. Chinar Hill Garden and the Glasshouse are made up.',links:[]},
+  grownups:{note:'A first look at biology from the basics, in short stories with toys. Foundation coverage only, mapped to Cambridge IGCSE Biology 0610 Core topics; it does not prepare for an exam. Human reproduction and puberty are not in the app: they are left for families. Evolution is told with plants and animals; human origins are left for families. Every “try it at home” idea is meant to be done with a grown-up. Some numbers in the toys are pretend, and the screen says so. The chapters about food, germs and medicines give general knowledge, not medical advice. Chinar Hill Garden and the Glasshouse are made up.',links:[]},
 
   /* ---- a button on the home bench that leaves for the family hub. The hub has no Biology page yet, so it goes to the hub's front page:
         change href to '/learnwithfamza/biology/' when that page exists ---- */

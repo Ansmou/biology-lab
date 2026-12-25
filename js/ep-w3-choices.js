@@ -101,6 +101,6 @@ NEXT.episode({
     {who:'idris',face:'think',say:'No more bonfires. The leaves can go to the compost yard. I wonder... what happens to dead leaves when nobody burns them?'},
     {who:'inaya',face:'smug',say:'Riddle time! I hoot at night, but not tonight. My tree is bare. I am not there.'},
     {who:'rafi',face:'cheer',say:'An owl! ...Wait. Why is it not there?'}
-  ],teaser:'The Case of the Missing Owls'}
+  ],teaser:'The Case of the Missing Owls',to:'w4-chains'}
 });
 })();
