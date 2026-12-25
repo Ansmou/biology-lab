@@ -136,7 +136,7 @@ ART.props.stethoscope='<path d="M30 8 Q22 44 50 54 Q78 44 70 8" fill="none" stro
 ART.props.binoculars='<path d="M22 44 Q50 -2 78 44" fill="none" stroke="#6b4a2a" stroke-width="3.5"/><rect x="42" y="50" width="16" height="10" rx="3" fill="#2b3a4a"/><circle cx="31" cy="64" r="19" fill="#3a4a5a" stroke="#2b3a4a" stroke-width="3"/><circle cx="69" cy="64" r="19" fill="#3a4a5a" stroke="#2b3a4a" stroke-width="3"/><circle cx="31" cy="64" r="12" fill="#7fb8d8"/><circle cx="69" cy="64" r="12" fill="#7fb8d8"/><path d="M25 58 Q28 52 36 52 M63 58 Q66 52 74 52" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>';
 
 /* ---------- scene helpers ---------- */
-function tint(o){return o.sky==='dusk'?r(0,0,800,340,'#4a2a5a',.22):(o.sky==='night'?r(0,0,800,340,'#0b1030',.5):'');}
+function tint(o){return o.sky==='dusk'?r(0,0,800,340,'#4a2a5a',0,.22):(o.sky==='night'?r(0,0,800,340,'#0b1030',0,.5):'');}
 function arch(cx,base,w,h){var l=cx-w/2,rr=cx+w/2,t=base-h;return 'M'+l+' '+base+' V'+(t+w/2)+' A'+(w/2)+' '+(w/2)+' 0 0 1 '+rr+' '+(t+w/2)+' V'+base+'Z';}
 /* a fan of leaves growing from (x,y): n leaves, length len, spread in degrees, colours cycle */
 function lv(x,y,n,len,cols,spread){var s='',i,a;for(i=0;i<n;i++){a=n>1?-spread/2+spread*i/(n-1):0;
@@ -373,24 +373,43 @@ ART.scenes.pitch=function(o){
   return h+tint(o)+(o.inner||'');
 };
 
-/* ---------- the deodar and pine forest at dusk (a cut stump where the hollow tree was) ---------- */
+/* ---------- the deodar and pine forest above the garden ----------
+   sky: none = a clear autumn afternoon going gold; 'dusk'; 'moths' = night, one dark trunk lit by a torch, pale and dark moths on it;
+   'boxes' = dusk with two owl boxes up; 'owl' = the same with a barn owl on one box (the case is solved) */
+function mothShape(x,y,s,a,pale){var w=pale?'#efe9da':'#4a3d38',e=pale?'#b9ae98':'#6b5a52',d=pale?'#6f675a':'#2a211e';
+  return '<g transform="translate('+x+' '+y+') rotate('+a+') scale('+s+')"><path d="M0 -9 Q12 -9 23 9 Q12 14 0 8 Q-12 14 -23 9 Q-12 -9 0 -9Z" fill="'+w+'" stroke="'+e+'" stroke-width="1.5"/><path d="M0 -10 V9" stroke="'+d+'" stroke-width="4" stroke-linecap="round"/><path d="M8 0 l3 2 M13 6 l3 1 M-8 0 l-3 2 M-13 6 l-3 1 M7 7 l3 2 M-7 7 l-3 2" stroke="'+d+'" stroke-width="1.8" stroke-linecap="round" opacity=".75"/><path d="M-1 -11 q-3 -5 -7 -6 M1 -11 q3 -5 7 -6" fill="none" stroke="'+d+'" stroke-width="1.4" stroke-linecap="round"/></g>';}
+function owlBox(x,y){return r(x-27,y,54,50,'#c98a52',4)+'<path d="M'+(x-27)+' '+(y+17)+' H'+(x+27)+' M'+(x-27)+' '+(y+34)+' H'+(x+27)+'" stroke="#a8683a" stroke-width="1.6"/><path d="M'+(x-35)+' '+(y+3)+' L'+x+' '+(y-17)+' L'+(x+35)+' '+(y+3)+'Z" fill="#7a4a28" stroke="#5a3418" stroke-width="2.4" stroke-linejoin="round"/><circle cx="'+x+'" cy="'+(y+21)+'" r="11.5" fill="#2a1a14"/>'+r(x-15,y+37,30,5,'#8a5a34',2);}
+function barnOwl(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-15 -4 Q-19 22 -5 40 L0 46 L5 40 Q19 22 15 -4Z" fill="#f7f0e2" stroke="#b98a4a" stroke-width="2"/><path d="M-15 -4 Q-21 20 -7 38 Q-9 16 -8 -2Z M15 -4 Q21 20 7 38 Q9 16 8 -2Z" fill="#d9a45a"/><path d="M0 -6 Q-10 -28 -19 -15 Q-21 1 0 9 Q21 1 19 -15 Q10 -28 0 -6Z" fill="#fffaf0" stroke="#c98f4a" stroke-width="2.4" stroke-linejoin="round"/>'+c(-8,-9,3.4,'#2b1d16')+c(8,-9,3.4,'#2b1d16')+'<path d="M0 -6 l-2.4 6 l2.4 4 l2.4 -4z" fill="#e0b088"/><path d="M-4 41 v5 M4 41 v5" stroke="#8a6a3c" stroke-width="2.6" stroke-linecap="round"/><g fill="#a8783a"><circle cx="-3" cy="18" r="1.3"/><circle cx="4" cy="24" r="1.3"/><circle cx="-2" cy="30" r="1.3"/></g></g>';}
 ART.scenes.forest=function(o){
-  var h='<defs>'+lin('bgFoS','#4a4a8a','#f0a878')+'</defs>',i;
-  h+=r(0,0,800,260,'url(#bgFoS)')+c(640,170,60,'#ffd7a0',.25)+'<g fill="#fff8d6" opacity=".85"><circle cx="60" cy="30" r="1.8"/><circle cx="180" cy="52" r="1.4"/><circle cx="300" cy="22" r="1.8"/><circle cx="420" cy="44" r="1.4"/><circle cx="520" cy="18" r="1.8"/><circle cx="680" cy="40" r="1.4"/><circle cx="760" cy="76" r="1.8"/></g>';
-  for(i=0;i<9;i++)h+=pine(i*100+20,200,100,30,'#2a4a5a','#33596a');
-  for(i=0;i<9;i++)h+=pine(i*100+70,228,120,38,'#24503a','#2f6a48');
-  h+=r(0,226,800,114,'#3d5a35')+'<g fill="#c9822a" opacity=".85">';
+  var sky=o.sky,moths=sky==='moths',boxes=sky==='boxes'||sky==='owl',late=moths||boxes||sky==='dusk',h='<defs>'+(moths?lin('bgFoN','#1b2144','#3a3a66'):late?lin('bgFoS','#4a4a8a','#f0a878'):lin('bgFoD','#a9d3ea','#fbe7bd'))+'</defs>',i;
+  h+=r(0,0,800,260,moths?'url(#bgFoN)':late?'url(#bgFoS)':'url(#bgFoD)');
+  if(late)h+=(moths?'':c(640,170,60,'#ffd7a0',.25))+'<g fill="#fff8d6" opacity=".85"><circle cx="60" cy="30" r="1.8"/><circle cx="180" cy="52" r="1.4"/><circle cx="300" cy="22" r="1.8"/><circle cx="420" cy="44" r="1.4"/><circle cx="520" cy="18" r="1.8"/><circle cx="680" cy="40" r="1.4"/><circle cx="760" cy="76" r="1.8"/></g>';
+  else h+=clouds(.7);
+  for(i=0;i<9;i++)h+=late?pine(i*100+20,200,100,30,'#2a4a5a','#33596a'):pine(i*100+20,200,100,30,'#5f9a80','#6fae90');
+  for(i=0;i<9;i++)h+=late?pine(i*100+70,228,120,38,'#24503a','#2f6a48'):pine(i*100+70,228,120,38,'#2f6a3e','#3d8450');
+  h+=r(0,226,800,114,late?'#3d5a35':'#6a9450')+'<g fill="#c9822a" opacity=".85">';
   for(i=0;i<34;i++)h+='<ellipse cx="'+((i*127+30)%800)+'" cy="'+(246+((i*43)%90))+'" rx="5" ry="2.6" transform="rotate('+(i*37%90)+' '+((i*127+30)%800)+' '+(246+((i*43)%90))+')"/>';
-  h+='</g>';
-  /* the stump with its rings */
-  h+=r(130,276,110,44,'#7a5230',6)+e(185,278,55,16,'#c9a46a')+e(185,278,40,11,'#d8b97c')+e(185,278,26,7,'#c9a46a')+'<ellipse cx="185" cy="278" rx="13" ry="3.6" fill="#3a2a1a"/><path d="M142 296 V316 M168 298 V320 M200 298 V320 M226 296 V316" stroke="#5a3a22" stroke-width="2.4"/>';
-  /* big trunks left and right, owl box on the right one */
+  h+='</g>'+(late?r(0,226,800,114,'#2a2450',0,.12):'');
+  /* big trunks left and right */
   h+=r(10,0,38,340,'#5a4030')+r(752,0,38,340,'#5a4030')+'<g stroke="#3e2a1c" stroke-width="2.6" opacity=".7"><path d="M24 20 V330 M38 0 V340 M766 20 V330 M780 0 V340"/></g>'
     +r(20,0,6,340,'#7a5a42',0,.5)+p('M48 40 Q100 60 130 30 M48 90 Q90 100 120 80','none','#24503a',16)+p('M752 50 Q700 70 670 40 M752 100 Q710 112 680 92','none','#24503a',16);
-  h+=r(718,150,50,46,'#a8683a',4)+'<path d="M712 152 L743 128 L774 152Z" fill="#7a4a28"/><circle cx="743" cy="174" r="12" fill="#2a1a14"/><circle cx="743" cy="174" r="7" fill="#3a2a1a"/>'+r(738,196,10,6,'#7a4a28');
+  if(boxes){
+    /* two owl boxes, each high on its own trunk, where a phone shows them */
+    [[300,'#5a4030'],[508,'#523a2c']].forEach(function(a){h+=r(a[0]-15,0,30,262,a[1])+'<path d="M'+(a[0]-5)+' 0 V256 M'+(a[0]+7)+' 0 V250" stroke="#3e2a1c" stroke-width="2.2" opacity=".6"/>';});
+    h+=owlBox(300,76)+owlBox(508,84);
+    if(sky==='owl')h+=barnOwl(508,36,.86);
+  }
   /* ferns */
   [[290,330],[560,328],[340,334]].forEach(function(a){h+=lv(a[0],a[1],7,36,['#4f9a47','#3f7d3a'],140);});
-  return h+tint(o)+(o.inner||'');
+  if(moths){
+    /* the night, then the lit trunk on top: a pool of torchlight on dark bark */
+    h+=r(0,0,800,340,'#0b1030',0,.42);
+    h+='<defs><radialGradient id="bgFoT" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9ae" stop-opacity=".62"/><stop offset=".7" stop-color="#ffdf94" stop-opacity=".25"/><stop offset="1" stop-color="#ffdf94" stop-opacity="0"/></radialGradient></defs>'
+      +'<path d="M318 0 Q326 130 304 262 H496 Q474 130 482 0Z" fill="#4f4038"/><g fill="none" stroke="#33281f" stroke-width="3.4" stroke-linecap="round" opacity=".8"><path d="M344 0 Q350 60 340 120 T338 240 M378 10 Q370 70 380 130 T374 250 M414 0 Q422 60 412 120 T418 240 M450 6 Q444 70 454 130 T460 246"/></g>'
+      +'<ellipse cx="400" cy="78" rx="150" ry="98" fill="url(#bgFoT)"/>'
+      +mothShape(350,44,.95,-14,true)+mothShape(392,24,.85,10,false)+mothShape(436,48,1,16,true)+mothShape(374,82,.95,6,false)+mothShape(420,98,.9,-12,true)+mothShape(340,112,.85,12,false)+mothShape(456,88,.85,-6,false);
+  }
+  return h+(sky==='night'||late&&!moths?r(0,0,800,340,'#4a2a5a',0,.14):'')+(o.inner||'');
 };
 
 /* ---------- the compost yard: three bays, a log pile, leaf heaps, a wormery ---------- */
@@ -414,6 +433,9 @@ ART.scenes.compost=function(o){
     +r(706,196,60,26,'#2a2a30',4)+r(702,186,68,12,'#3a3a42',3)+r(706,222,60,26,'#2a2a30',4)+r(702,248,68,8,'#3a3a42',3);
   /* rake leaning on the fence */
   h+=p('M148 120 L124 280','none','#8a5a34',5)+'<path d="M108 280 H140" stroke="#6b7480" stroke-width="4" stroke-linecap="round"/><path d="M110 280 v10 M118 280 v10 M126 280 v10 M134 280 v10" stroke="#6b7480" stroke-width="3" stroke-linecap="round"/>';
+  /* the owls' old tree: a wide stump between the bays, and one thick hollow log on its side */
+  h+='<ellipse cx="262" cy="292" rx="62" ry="8" fill="#6b4a30"/>'+r(214,258,96,34,'#7a5230',6)+e(262,259,48,12,'#c9a46a')+e(262,259,35,8.4,'#d8b97c')+e(262,259,21,5,'#c9a46a')+'<path d="M226 272 V290 M250 274 V292 M278 274 V292 M300 272 V290" stroke="#5a3a22" stroke-width="2.4"/>'
+    +'<g transform="translate(428 184)">'+r(0,0,96,58,'#7a5230',10)+'<path d="M22 14 H88 M26 30 H92 M22 46 H86" stroke="#5a3a22" stroke-width="2.6" stroke-linecap="round"/>'+e(6,29,20,31,'#c9a46a')+e(6,29,14,23,'#2a1a14')+c(58,6,5,'#f0d9b0')+c(68,3,6,'#e8c890')+c(79,7,4.5,'#f0d9b0')+'</g>';
   return h+tint(o)+(o.inner||'');
 };
 
@@ -451,6 +473,7 @@ ART.props['medicine-label']='<rect x="32" y="6" width="36" height="14" rx="4" fi
 /* ---------- gadgets: World 4 ---------- */
 ART.props['arrow-cards']='<rect x="3" y="32" width="26" height="40" rx="5" fill="#fff6dc" stroke="#c9b98a" stroke-width="2.4"/><circle cx="16" cy="52" r="8" fill="#ffd166" stroke="#e0a82a" stroke-width="2"/><path d="M16 38 v-3 M16 66 v3 M4 52 h-0 M28 52" stroke="#ffb02e" stroke-width="2"/><path d="M30 52 H38 M35 47 L40 52 L35 57" fill="none" stroke="#8a6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="37" y="32" width="26" height="40" rx="5" fill="#fff6dc" stroke="#c9b98a" stroke-width="2.4"/><path d="M50 66 V44 M50 58 Q42 56 42 48 M50 54 Q58 52 58 44" fill="none" stroke="#4fae5a" stroke-width="3.4" stroke-linecap="round"/><path d="M64 52 H72 M69 47 L74 52 L69 57" fill="none" stroke="#8a6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="71" y="32" width="26" height="40" rx="5" fill="#fff6dc" stroke="#c9b98a" stroke-width="2.4"/><ellipse cx="84" cy="56" rx="8" ry="7" fill="#b88a5a"/><circle cx="80" cy="50" r="3" fill="#b88a5a"/><circle cx="88" cy="50" r="3" fill="#b88a5a"/><circle cx="82" cy="55" r="1.2" fill="#2b1d16"/><circle cx="86" cy="55" r="1.2" fill="#2b1d16"/>';
 ART.props['habitat-map']='<path d="M8 22 L36 14 L64 24 L92 14 V80 L64 90 L36 80 L8 88Z" fill="#efe3c8" stroke="#c9b98a" stroke-width="2.8" stroke-linejoin="round"/><path d="M10 44 Q26 40 36 48 Q44 60 36 80 L10 88Z" fill="#8fcf7a" opacity=".85"/><path d="M52 82 Q50 58 60 50 Q76 46 90 54 V80 L64 90Z" fill="#8fcff0" opacity=".85"/><path d="M42 24 L64 24 L64 40 L48 44Z" fill="#c9a46a" opacity=".7"/><path d="M36 14 V80 M64 24 V90" stroke="#c9b98a" stroke-width="2" stroke-dasharray="4 3"/><path d="M26 44 q10 -18 20 -4 q-4 12 -10 14z" fill="#e2574c"/><circle cx="36" cy="38" r="4" fill="#fff"/>';
+ART.props['moth-cards']='<g transform="rotate(-9 32 54)"><rect x="8" y="22" width="44" height="60" rx="6" fill="#e2dac8" stroke="#b9ae98" stroke-width="3"/><path d="M18 30 V74 M42 28 V72" stroke="#cbc0a8" stroke-width="2.4" stroke-linecap="round"/><path d="M30 42 Q38 42 47 58 Q38 63 30 58 Q22 63 13 58 Q22 42 30 42Z" fill="#4a3d38" stroke="#2a211e" stroke-width="1.6"/><path d="M30 40 V60" stroke="#2a211e" stroke-width="4" stroke-linecap="round"/><path d="M29 39 q-3 -5 -7 -5 M31 39 q3 -5 7 -5" fill="none" stroke="#2a211e" stroke-width="1.6" stroke-linecap="round"/></g><g transform="rotate(9 68 52)"><rect x="46" y="20" width="44" height="60" rx="6" fill="#54443b" stroke="#33281f" stroke-width="3"/><path d="M56 28 V72 M80 26 V70" stroke="#3e3029" stroke-width="2.4" stroke-linecap="round"/><path d="M68 40 Q76 40 85 56 Q76 61 68 56 Q60 61 51 56 Q60 40 68 40Z" fill="#efe9da" stroke="#b9ae98" stroke-width="1.6"/><path d="M68 38 V58" stroke="#6f675a" stroke-width="4" stroke-linecap="round"/><path d="M76 48 l3 2 M60 48 l-3 2 M75 54 l3 1 M61 54 l-3 1" stroke="#6f675a" stroke-width="2" stroke-linecap="round"/><path d="M67 37 q-3 -5 -7 -5 M69 37 q3 -5 7 -5" fill="none" stroke="#6f675a" stroke-width="1.6" stroke-linecap="round"/></g>';
 ART.props['carbon-token']='<circle cx="50" cy="50" r="40" fill="#2b3a4a" stroke="#6b7480" stroke-width="5"/><circle cx="50" cy="50" r="31" fill="#3a4a5a" stroke="#8fb8d0" stroke-width="2"/><text x="50" y="64" font-size="40" font-weight="700" text-anchor="middle" fill="#ffd166" font-family="Quicksand,Segoe UI,sans-serif">C</text><path d="M18 30 Q30 8 56 10" fill="none" stroke="#5fc46a" stroke-width="4" stroke-linecap="round"/><path d="M54 4 L62 10 L52 16" fill="none" stroke="#5fc46a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 70 Q70 92 44 90" fill="none" stroke="#5fc46a" stroke-width="4" stroke-linecap="round"/><path d="M46 96 L38 90 L48 84" fill="none" stroke="#5fc46a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
 ART.props['yeast-balloon']='<path d="M40 34 H60 V44 Q76 54 76 70 V86 Q76 94 68 94 H32 Q24 94 24 86 V70 Q24 54 40 44Z" fill="#e4f3fb" stroke="#8fb8d0" stroke-width="3.5"/><path d="M25 66 H75 V86 Q75 92 68 92 H32 Q25 92 25 86Z" fill="#f2c25a" opacity=".85"/><g fill="#fff" opacity=".9" stroke="#e8c27a" stroke-width="1"><circle cx="38" cy="76" r="3.4"/><circle cx="52" cy="82" r="4"/><circle cx="62" cy="72" r="3"/><circle cx="46" cy="68" r="2.6"/></g><rect x="38" y="30" width="24" height="8" rx="3" fill="#f6efe0" stroke="#c9b98a" stroke-width="2"/><path d="M50 30 Q22 28 24 14 Q26 4 50 4 Q74 4 76 14 Q78 28 50 30Z" fill="#e2574c"/><path d="M34 14 Q38 8 46 8" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".7"/>';
 ART.props['nest-box']='<rect x="46" y="62" width="8" height="34" fill="#8a5a34"/><rect x="22" y="24" width="56" height="50" rx="4" fill="#c98a52" stroke="#8a5a34" stroke-width="3.5"/><g stroke="#a8683a" stroke-width="2"><path d="M22 38 H78 M22 52 H78 M22 66 H78"/></g><path d="M14 28 L50 6 L86 28Z" fill="#7a4a28" stroke="#5a3418" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="46" r="10" fill="#2a1a14"/><circle cx="50" cy="46" r="10" fill="none" stroke="#8a5a34" stroke-width="3"/><path d="M36 96 H64" stroke="#5a3418" stroke-width="5" stroke-linecap="round"/><path d="M80 40 Q94 38 92 52 Q80 54 80 40Z" fill="#4fae5a"/>';
