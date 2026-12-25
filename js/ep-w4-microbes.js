@@ -131,7 +131,7 @@ NEXT.episode({
   ],
   gadget:{id:'yeast-balloon',name:'Yeast Balloon',line:'Tiny helpers, big puff: yeast feeds on sugar and lets out gas.'},
   next:{beats:[
-    {who:'narrator',scene:'kitchen',say:'Dr Idris sweeps up the crumbs and shuts the bread bin. He leaves the cook a kind note: "Lovely bread. The mice agree. Please keep the lid on."'},
+    {who:'narrator',scene:'kitchen',say:'Dr Idris throws away the bread the mice could reach. He wipes the bin clean, shuts it and washes his hands. He leaves the cook a kind note: "The mice loved your bread, so I had to throw it away. Please keep the lid on."'},
     {who:'inaya',face:'think',holds:{inaya:'sketchbook'},say:'That is all four clues. We know why the owls went, and why the mice came.'},
     {who:'kamran',radio:true,face:'cheer',say:'KSSHT! Kamran here! I have two owl boxes and a very long ladder. Meet me at the forest edge at dusk!'},
     {who:'rafi',face:'cheer',say:'We are going to bring them HOME!'}
